@@ -172,11 +172,16 @@ Enabled: wav, flac, mp3, aac/m4a, ogg/vorbis, adpcm, mkv (symphonia defaults plu
 
 ## Status and next steps
 
-Standalone by design, intentionally not yet wired into the catalog it was built
-for. Swapping a production pipeline's measurement path for an `audioscan`
-subprocess is a separate, careful change. Because the contract is "run a binary,
-read JSON," that swap stays clean when I make it.
+Wired into the catalog it was built for. The production pipeline now runs its
+loudness measurement through an `audioscan` subprocess, reaches for the same
+one-pass engine to split a long session at its silences, and runs the bulk import
+path through `audioscan batch` in one parallel pass over a directory. Each path
+keeps an ffmpeg fallback for when the binary is absent. Because the contract was
+"run a binary, read JSON," the swap landed cleanly.
 
-Candidate directions:
-- a C interface so a Swift app can call the same core directly, with no subprocess
+The C interface also shipped: `src/ffi.rs` plus the generated
+`include/audioscan.h` expose `audioscan_analyze_json`, so a Swift app can call
+the same core directly with no subprocess.
+
+Still open:
 - bump `symphonia` to 0.6
