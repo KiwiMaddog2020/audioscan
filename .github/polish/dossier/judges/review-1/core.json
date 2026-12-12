@@ -1,0 +1,79 @@
+{
+  "snap": "review-1",
+  "area": "core",
+  "judge": "Polish rater, round 0",
+  "model": "Claude",
+  "src": ".github/polish/POLISH_2026-12-12_audioscan.md",
+  "rows": [
+    {
+      "id": "core.loudness",
+      "quality": 88,
+      "vision": 0,
+      "why": "Polish craft 8.5, fit 9.0, weight 5. Uses the ebur128 crate with I, LRA and true-peak modes (src/lib.rs:340); integrated and LRA go null together (src/lib.rs:428-441); true peak is the max over channels, null on digital silence (src/lib.rs:505-524). Golden test against ffmpeg with 0.3 LU, 1.5 LU and 0.6 dB bands (tests/golden_loudness.rs:217-240). The 0.6 dB true-peak band is wide. Directly serves the core objective and is cross-checked against the reference tool.",
+      "next": "Add a second golden signal and document the true-peak band (tp-tight).",
+      "confidence": "high",
+      "evidence": [
+        "src/lib.rs:340",
+        "src/lib.rs:428",
+        "tests/golden_loudness.rs:217"
+      ],
+      "v1": {
+        "golden": true,
+        "null-rules": true,
+        "tp-tight": false
+      }
+    },
+    {
+      "id": "core.silence",
+      "quality": 83,
+      "vision": 0,
+      "why": "Polish craft 8.0, fit 8.5, weight 4. Streaming 30 ms RMS window with O(1) state (src/lib.rs:192-272); per-frame power over all channels so anti-phase stereo is not silence (tests/cli_golden.rs:215). No unit tests inside src for the window edge cases (0 #[test] in src/). Serves the split use case; boundaries are quantized to about 30 ms, which the README states.",
+      "next": "Add a silencedetect cross-check to the golden test (vs-ffmpeg).",
+      "confidence": "high",
+      "evidence": [
+        "src/lib.rs:198",
+        "tests/cli_golden.rs:191",
+        "tests/cli_golden.rs:215"
+      ],
+      "v1": {
+        "anti-phase": true,
+        "vs-ffmpeg": false
+      }
+    },
+    {
+      "id": "core.decode-robust",
+      "quality": 85,
+      "vision": 0,
+      "why": "Polish craft 8.5, fit 8.5, weight 4. Corrupt packets are skipped and counted, early end and mid-file layout change flagged, truncation below 99% of declared frames warned (src/lib.rs:376-468); --strict turns these into errors (src/lib.rs:475-480). Covered by tests/contract.rs:238 and tests/cli_golden.rs:273. A bad file becomes a partial row, not a crash, which is what the batch import needs.",
+      "next": "Add a corrupt-packet fixture (corrupt-fixture).",
+      "confidence": "high",
+      "evidence": [
+        "src/lib.rs:376",
+        "src/lib.rs:459",
+        "tests/contract.rs:238"
+      ],
+      "v1": {
+        "partial": true,
+        "strict": true,
+        "corrupt-fixture": false
+      }
+    },
+    {
+      "id": "core.formats",
+      "quality": 75,
+      "vision": 0,
+      "why": "Polish craft 7.5, fit 7.5, weight 3. wav, flac, mp3, aac/m4a, ogg/vorbis, adpcm, mkv enabled (Cargo.toml:31, README.md:167-171). Batch collects .aif, .aiff and .opus (src/main.rs:49-51) though those decoders are off, so they become error rows; the README does not say so. Fixtures exist only for flac and mp3 (tests/fixtures/). Enough for the catalog; the batch/format mismatch can surprise a user.",
+      "next": "Document the batch behaviour for disabled formats (doc-mismatch); add aac and ogg fixtures later (fixtures).",
+      "confidence": "high",
+      "evidence": [
+        "Cargo.toml:31",
+        "src/main.rs:49",
+        "README.md:167"
+      ],
+      "v1": {
+        "doc-mismatch": false,
+        "fixtures": false
+      }
+    }
+  ]
+}

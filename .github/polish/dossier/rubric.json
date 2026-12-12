@@ -1,0 +1,378 @@
+{
+  "game": "audioscan",
+  "version": 2,
+  "rows": {
+    "docs.readme-first": {
+      "v1": [
+        {
+          "id": "what-why",
+          "text": "First paragraphs say what it is and why it exists"
+        },
+        {
+          "id": "links",
+          "text": "Top of README links the crate, API docs and write-up"
+        },
+        {
+          "id": "test-cmd",
+          "text": "README gives the exact test command"
+        }
+      ],
+      "craft": []
+    },
+    "docs.usage-ref": {
+      "v1": [
+        {
+          "id": "flags",
+          "text": "All CLI flags documented"
+        },
+        {
+          "id": "exit-codes",
+          "text": "Exit codes documented"
+        },
+        {
+          "id": "no-drift",
+          "text": "Module doc header matches the real usage"
+        }
+      ],
+      "craft": [],
+      "own": [
+        {
+          "id": "help-matches",
+          "text": "--help text lists the same flags as README",
+          "how": "code"
+        }
+      ]
+    },
+    "docs.validation-docs": {
+      "v1": [
+        {
+          "id": "row1-repro",
+          "text": "First row reproduces from README commands"
+        },
+        {
+          "id": "row2-repro",
+          "text": "Second row names its reproduction (the golden test)"
+        },
+        {
+          "id": "ffmpeg-side",
+          "text": "ffmpeg column rechecked"
+        }
+      ],
+      "craft": []
+    },
+    "docs.claims": {
+      "v1": [
+        {
+          "id": "release-claim",
+          "text": "Release asset claim matches the actual assets"
+        },
+        {
+          "id": "repro-claim",
+          "text": "Reproduction claim matches what the commands rebuild"
+        },
+        {
+          "id": "crate-claim",
+          "text": "crates.io install claim is true"
+        }
+      ],
+      "craft": []
+    },
+    "docs.write-up": {
+      "v1": [
+        {
+          "id": "note",
+          "text": "Published note exists and is excluded from polish docs"
+        },
+        {
+          "id": "index",
+          "text": "One index lists all polish rounds"
+        }
+      ],
+      "craft": []
+    },
+    "core.loudness": {
+      "v1": [
+        {
+          "id": "golden",
+          "text": "Integrated and LRA checked against ffmpeg in CI"
+        },
+        {
+          "id": "null-rules",
+          "text": "Null rules documented and tested"
+        },
+        {
+          "id": "tp-tight",
+          "text": "True-peak tolerance justified or tightened"
+        }
+      ],
+      "craft": []
+    },
+    "core.silence": {
+      "v1": [
+        {
+          "id": "anti-phase",
+          "text": "Anti-phase stereo not misread as silence"
+        },
+        {
+          "id": "vs-ffmpeg",
+          "text": "Silence windows cross-checked with ffmpeg silencedetect in a test"
+        }
+      ],
+      "craft": []
+    },
+    "core.decode-robust": {
+      "v1": [
+        {
+          "id": "partial",
+          "text": "Partial status with warnings"
+        },
+        {
+          "id": "strict",
+          "text": "Strict mode errors"
+        },
+        {
+          "id": "corrupt-fixture",
+          "text": "A test with a real corrupt-packet file"
+        }
+      ],
+      "craft": []
+    },
+    "core.formats": {
+      "v1": [
+        {
+          "id": "doc-mismatch",
+          "text": "README says what happens to aiff/opus files in batch"
+        },
+        {
+          "id": "fixtures",
+          "text": "A fixture per enabled codec"
+        }
+      ],
+      "craft": []
+    },
+    "iface.cli": {
+      "v1": [
+        {
+          "id": "usage-errors",
+          "text": "Invalid values give exit 2 with usage"
+        },
+        {
+          "id": "doc-sync",
+          "text": "Module doc usage matches USAGE"
+        },
+        {
+          "id": "version-both",
+          "text": "--version works in both modes"
+        }
+      ],
+      "craft": []
+    },
+    "iface.batch": {
+      "v1": [
+        {
+          "id": "deterministic",
+          "text": "Output identical across job counts"
+        },
+        {
+          "id": "isolated",
+          "text": "One bad file cannot abort the batch"
+        },
+        {
+          "id": "streaming",
+          "text": "Rows written as they complete in order"
+        }
+      ],
+      "craft": []
+    },
+    "iface.lib-api": {
+      "v1": [
+        {
+          "id": "docs",
+          "text": "Public items documented"
+        },
+        {
+          "id": "compat",
+          "text": "Additive-field promise matches deserializer behaviour"
+        }
+      ],
+      "craft": []
+    },
+    "iface.capi": {
+      "v1": [
+        {
+          "id": "smoke",
+          "text": "C example built and run in CI"
+        },
+        {
+          "id": "errors",
+          "text": "Caller can get an error reason"
+        },
+        {
+          "id": "prefix",
+          "text": "All exported names are prefixed"
+        }
+      ],
+      "craft": []
+    },
+    "iface.schema": {
+      "v1": [
+        {
+          "id": "versioned",
+          "text": "schema_version present"
+        },
+        {
+          "id": "golden",
+          "text": "Full JSON golden test"
+        },
+        {
+          "id": "rule",
+          "text": "Written compatibility rule matches code"
+        }
+      ],
+      "craft": []
+    },
+    "tests.test-suite": {
+      "v1": [
+        {
+          "id": "breadth",
+          "text": "Each documented behaviour has a test"
+        },
+        {
+          "id": "unit",
+          "text": "Window and rounding helpers have unit tests"
+        }
+      ],
+      "craft": []
+    },
+    "tests.golden": {
+      "v1": [
+        {
+          "id": "linux-runs",
+          "text": "Runs on the Linux CI leg"
+        },
+        {
+          "id": "no-silent-pass",
+          "text": "Skip is visible, not a silent pass"
+        }
+      ],
+      "craft": []
+    },
+    "tests.local-verify": {
+      "v1": [
+        {
+          "id": "test-section",
+          "text": "README Test section with prerequisites"
+        }
+      ],
+      "craft": []
+    },
+    "ops.ci": {
+      "v1": [
+        {
+          "id": "matrix",
+          "text": "Two OS legs plus MSRV"
+        },
+        {
+          "id": "audit",
+          "text": "Dependency advisory check"
+        }
+      ],
+      "craft": []
+    },
+    "ops.release": {
+      "v1": [
+        {
+          "id": "all-assets",
+          "text": "Every release matrix leg produced an asset"
+        },
+        {
+          "id": "checksums",
+          "text": "Checksums published"
+        },
+        {
+          "id": "claim",
+          "text": "README describes the assets that exist"
+        }
+      ],
+      "craft": []
+    },
+    "ops.deps": {
+      "v1": [
+        {
+          "id": "lock",
+          "text": "Lockfile committed"
+        },
+        {
+          "id": "current",
+          "text": "Decoder on current major"
+        }
+      ],
+      "craft": []
+    },
+    "ops.hygiene": {
+      "v1": [
+        {
+          "id": "ignore",
+          "text": "Build output and samples ignored"
+        },
+        {
+          "id": "reports-out",
+          "text": "Internal reports kept out of the published folder"
+        }
+      ],
+      "craft": []
+    },
+    "trust.safety": {
+      "v1": [
+        {
+          "id": "unsafe-doc",
+          "text": "Every unsafe block has a SAFETY note"
+        },
+        {
+          "id": "fuzz",
+          "text": "Decoder input fuzzed"
+        }
+      ],
+      "craft": []
+    },
+    "trust.privacy": {
+      "v1": [
+        {
+          "id": "no-secrets",
+          "text": "No secrets in tree"
+        },
+        {
+          "id": "no-internal-names",
+          "text": "No internal project names in shipped files"
+        }
+      ],
+      "craft": []
+    },
+    "trust.license": {
+      "v1": [
+        {
+          "id": "files",
+          "text": "Both license files present"
+        },
+        {
+          "id": "readme",
+          "text": "README names the license"
+        }
+      ],
+      "craft": []
+    },
+    "trust.showcase": {
+      "v1": [
+        {
+          "id": "proof-near-top",
+          "text": "Proof links near the top"
+        },
+        {
+          "id": "honest-status",
+          "text": "Status section is honest and current"
+        }
+      ],
+      "craft": []
+    }
+  }
+}

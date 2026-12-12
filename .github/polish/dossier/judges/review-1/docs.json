@@ -1,0 +1,101 @@
+{
+  "snap": "review-1",
+  "area": "docs",
+  "judge": "Polish rater, round 0",
+  "model": "Claude",
+  "src": ".github/polish/POLISH_2026-12-12_audioscan.md",
+  "rows": [
+    {
+      "id": "docs.readme-first",
+      "quality": 78,
+      "vision": 0,
+      "why": "Polish craft 8.0, fit 7.5, weight 5. What and why are clear in the first 19 lines (README.md:1-19), with the real ffmpeg-scrape bug as motivation. No link to the published write-up, crate page or docs.rs, no test command, no license line. Explains the tool well but does not put the proof (validation, tests, release) within reach of the first screen.",
+      "next": "Add a links line under the intro and a Test section (links, test-cmd).",
+      "confidence": "high",
+      "evidence": [
+        "README.md:1",
+        "README.md:21"
+      ],
+      "v1": {
+        "what-why": true,
+        "links": false,
+        "test-cmd": false
+      }
+    },
+    {
+      "id": "docs.usage-ref",
+      "quality": 85,
+      "vision": 0,
+      "why": "Polish craft 8.5, fit 8.5, weight 4. Every flag, batch semantics, stderr breadcrumb format and exit codes 0/1/2 are documented (README.md:38-103); output fields and null rules at README.md:105-141. Matches what a catalog integrator needs to call it as a subprocess.",
+      "next": "Refresh the stale usage lines in the main.rs module doc (no-drift).",
+      "confidence": "high",
+      "evidence": [
+        "README.md:38",
+        "README.md:99",
+        "README.md:105"
+      ],
+      "v1": {
+        "flags": true,
+        "exit-codes": true,
+        "no-drift": false
+      },
+      "checks": {
+        "help-matches": "pass"
+      }
+    },
+    {
+      "id": "docs.validation-docs",
+      "quality": 73,
+      "vision": 0,
+      "why": "Polish craft 7.5, fit 7.0, weight 5. Validation table at README.md:143-153. The reproduce block (README.md:155-161) only builds the first signal; tools/make_signal.py makes only that one. The varied-level row is generated inside tests/golden_loudness.rs:66 and the README does not say so. I reran the ffmpeg side of both rows locally: -6.3 LUFS, -3.0 peak, silence 6 to 12 s; and -9.5 LUFS, LRA 11.0 LU, all matching the table. The headline claim is checkable for one row only from the README; the second row needs a reader to find the test.",
+      "next": "Point the README at the golden test for the varied-signal row (row2-repro).",
+      "confidence": "high",
+      "evidence": [
+        "README.md:143",
+        "README.md:155",
+        "tools/make_signal.py",
+        "tests/golden_loudness.rs:66"
+      ],
+      "v1": {
+        "row1-repro": true,
+        "row2-repro": false,
+        "ffmpeg-side": true
+      }
+    },
+    {
+      "id": "docs.claims",
+      "quality": 70,
+      "vision": 0,
+      "why": "Polish craft 7.0, fit 7.0, weight 4. README.md:29 says prebuilt macOS and Linux binaries are on each release; the only release, v0.1.0, carries linux-x86_64 and macos-arm64, and the macos-x86_64 leg of .github/workflows/release.yml produced no asset. The published note says the whole table reproduces in three commands (docs/index.md:80), which holds for row 1 only. crates.io shows audioscan 0.1.0 published, so README.md:24 holds. The note's 27 tests across eight files matches tests/. Most claims hold; two are wider than the evidence.",
+      "next": "Fix the README release sentence (release-claim); the note's sentence is the owner's published text, so it goes to open questions (repro-claim).",
+      "confidence": "high",
+      "evidence": [
+        "README.md:29",
+        "docs/index.md:80",
+        ".github/workflows/release.yml"
+      ],
+      "v1": {
+        "release-claim": false,
+        "repro-claim": false,
+        "crate-claim": true
+      }
+    },
+    {
+      "id": "docs.write-up",
+      "quality": 80,
+      "vision": 0,
+      "why": "Polish craft 8.0, fit 8.0, weight 2. docs/index.md is a readable long-form note; docs/_config.yml:10-14 keeps the June polish reports off the site. The three June polish docs sit in docs/ with no index tying them to later rounds. Gives the reviewer context; the polish trail is hard to follow.",
+      "next": "Add an index of polish rounds under .github/polish (index).",
+      "confidence": "high",
+      "evidence": [
+        "docs/index.md",
+        "docs/_config.yml:10",
+        "docs/POLISH_2026-06-03_audioscan_R4-R7.md"
+      ],
+      "v1": {
+        "note": true,
+        "index": false
+      }
+    }
+  ]
+}

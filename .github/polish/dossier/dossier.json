@@ -1,0 +1,1273 @@
+{
+ "schema": 3,
+ "game": "audioscan",
+ "title": "audioscan",
+ "eyebrow": "Polish dossier",
+ "updated": "2026-12-12T05:28Z",
+ "boards": [],
+ "review": {
+  "snapshots": [
+   {
+    "id": "review-1",
+    "date": "2026-12-12",
+    "label": "Polish round 0",
+    "sha": "034f97b1afff3ea30f12264cfc015ce736215645",
+    "judges": "Polish rater",
+    "src": ".github/polish/POLISH_2026-12-12_audioscan.md"
+   }
+  ],
+  "weights": {
+   "pillars": {
+    "docs": 20,
+    "core": 16,
+    "iface": 18,
+    "tests": 12,
+    "ops": 12,
+    "trust": 15
+   },
+   "cats": {
+    "docs.readme-first": 5,
+    "docs.usage-ref": 4,
+    "docs.validation-docs": 5,
+    "docs.claims": 4,
+    "docs.write-up": 2,
+    "core.loudness": 5,
+    "core.silence": 4,
+    "core.decode-robust": 4,
+    "core.formats": 3,
+    "iface.cli": 4,
+    "iface.batch": 4,
+    "iface.lib-api": 3,
+    "iface.capi": 3,
+    "iface.schema": 4,
+    "tests.test-suite": 5,
+    "tests.golden": 4,
+    "tests.local-verify": 3,
+    "ops.ci": 4,
+    "ops.release": 3,
+    "ops.deps": 3,
+    "ops.hygiene": 2,
+    "trust.safety": 4,
+    "trust.privacy": 4,
+    "trust.license": 2,
+    "trust.showcase": 5
+   },
+   "why": {
+    "docs": "A reviewer opening the repo cold reads the README and the numbers first.",
+    "core": "The tool exists to produce loudness and silence numbers a catalog can trust.",
+    "iface": "Callers use it as a CLI, a batch job, a Rust library and a C library.",
+    "tests": "Proof that the numbers are right is the point of the tool.",
+    "ops": "Signals that the work is maintained, not a one-off.",
+    "trust": "Public repo on a portfolio: it must be safe to read and worth reading."
+   }
+  },
+  "pillars": [
+   {
+    "id": "docs",
+    "name": "Documentation and claims",
+    "summary": "",
+    "gaps": [],
+    "categories": [
+     {
+      "id": "docs.readme-first",
+      "name": "README first screen",
+      "planned": "What, why, how to run, how to test, one verified result and status, all reachable from the top.",
+      "events": [
+       {
+        "id": "r0005",
+        "type": "review",
+        "t": "2026-12-12T05:28Z",
+        "snap": "review-1",
+        "judge": "Polish rater, round 0",
+        "model": "Claude",
+        "quality": 78,
+        "vision": 33,
+        "why": "Polish craft 8.0, fit 7.5, weight 5. What and why are clear in the first 19 lines (README.md:1-19), with the real ffmpeg-scrape bug as motivation. No link to the published write-up, crate page or docs.rs, no test command, no license line. Explains the tool well but does not put the proof (validation, tests, release) within reach of the first screen.",
+        "next": "Add a links line under the intro and a Test section (links, test-cmd).",
+        "confidence": "high",
+        "evidence": [
+         "README.md:1",
+         "README.md:21"
+        ],
+        "v1": {
+         "what-why": true,
+         "links": false,
+         "test-cmd": false
+        },
+        "src": ".github/polish/POLISH_2026-12-12_audioscan.md"
+       }
+      ],
+      "rubric": {
+       "v1": [
+        {
+         "id": "what-why",
+         "text": "First paragraphs say what it is and why it exists"
+        },
+        {
+         "id": "links",
+         "text": "Top of README links the crate, API docs and write-up"
+        },
+        {
+         "id": "test-cmd",
+         "text": "README gives the exact test command"
+        }
+       ],
+       "craft": [],
+       "own": []
+      }
+     },
+     {
+      "id": "docs.usage-ref",
+      "name": "Usage and output reference",
+      "planned": "Every flag and field documented, with no gap between help text, module docs and README.",
+      "events": [
+       {
+        "id": "r0006",
+        "type": "review",
+        "t": "2026-12-12T05:28Z",
+        "snap": "review-1",
+        "judge": "Polish rater, round 0",
+        "model": "Claude",
+        "quality": 85,
+        "vision": 67,
+        "why": "Polish craft 8.5, fit 8.5, weight 4. Every flag, batch semantics, stderr breadcrumb format and exit codes 0/1/2 are documented (README.md:38-103); output fields and null rules at README.md:105-141. Matches what a catalog integrator needs to call it as a subprocess.",
+        "next": "Refresh the stale usage lines in the main.rs module doc (no-drift).",
+        "confidence": "high",
+        "evidence": [
+         "README.md:38",
+         "README.md:99",
+         "README.md:105"
+        ],
+        "v1": {
+         "flags": true,
+         "exit-codes": true,
+         "no-drift": false
+        },
+        "checks": {
+         "help-matches": "pass"
+        },
+        "src": ".github/polish/POLISH_2026-12-12_audioscan.md"
+       }
+      ],
+      "rubric": {
+       "v1": [
+        {
+         "id": "flags",
+         "text": "All CLI flags documented"
+        },
+        {
+         "id": "exit-codes",
+         "text": "Exit codes documented"
+        },
+        {
+         "id": "no-drift",
+         "text": "Module doc header matches the real usage"
+        }
+       ],
+       "craft": [],
+       "own": [
+        {
+         "id": "help-matches",
+         "text": "--help text lists the same flags as README",
+         "how": "code"
+        }
+       ]
+      }
+     },
+     {
+      "id": "docs.validation-docs",
+      "name": "Validation and reproduction",
+      "planned": "Each table row names the command or test that reproduces it, and the README says which side was rechecked when.",
+      "events": [
+       {
+        "id": "r0007",
+        "type": "review",
+        "t": "2026-12-12T05:28Z",
+        "snap": "review-1",
+        "judge": "Polish rater, round 0",
+        "model": "Claude",
+        "quality": 73,
+        "vision": 67,
+        "why": "Polish craft 7.5, fit 7.0, weight 5. Validation table at README.md:143-153. The reproduce block (README.md:155-161) only builds the first signal; tools/make_signal.py makes only that one. The varied-level row is generated inside tests/golden_loudness.rs:66 and the README does not say so. I reran the ffmpeg side of both rows locally: -6.3 LUFS, -3.0 peak, silence 6 to 12 s; and -9.5 LUFS, LRA 11.0 LU, all matching the table. The headline claim is checkable for one row only from the README; the second row needs a reader to find the test.",
+        "next": "Point the README at the golden test for the varied-signal row (row2-repro).",
+        "confidence": "high",
+        "evidence": [
+         "README.md:143",
+         "README.md:155",
+         "tools/make_signal.py",
+         "tests/golden_loudness.rs:66"
+        ],
+        "v1": {
+         "row1-repro": true,
+         "row2-repro": false,
+         "ffmpeg-side": true
+        },
+        "src": ".github/polish/POLISH_2026-12-12_audioscan.md"
+       }
+      ],
+      "rubric": {
+       "v1": [
+        {
+         "id": "row1-repro",
+         "text": "First row reproduces from README commands"
+        },
+        {
+         "id": "row2-repro",
+         "text": "Second row names its reproduction (the golden test)"
+        },
+        {
+         "id": "ffmpeg-side",
+         "text": "ffmpeg column rechecked"
+        }
+       ],
+       "craft": [],
+       "own": []
+      }
+     },
+     {
+      "id": "docs.claims",
+      "name": "Claims match the repo",
+      "planned": "Every factual sentence in README and note matches the repo, release page or a test.",
+      "events": [
+       {
+        "id": "r0008",
+        "type": "review",
+        "t": "2026-12-12T05:28Z",
+        "snap": "review-1",
+        "judge": "Polish rater, round 0",
+        "model": "Claude",
+        "quality": 70,
+        "vision": 33,
+        "why": "Polish craft 7.0, fit 7.0, weight 4. README.md:29 says prebuilt macOS and Linux binaries are on each release; the only release, v0.1.0, carries linux-x86_64 and macos-arm64, and the macos-x86_64 leg of .github/workflows/release.yml produced no asset. The published note says the whole table reproduces in three commands (docs/index.md:80), which holds for row 1 only. crates.io shows audioscan 0.1.0 published, so README.md:24 holds. The note's 27 tests across eight files matches tests/. Most claims hold; two are wider than the evidence.",
+        "next": "Fix the README release sentence (release-claim); the note's sentence is the owner's published text, so it goes to open questions (repro-claim).",
+        "confidence": "high",
+        "evidence": [
+         "README.md:29",
+         "docs/index.md:80",
+         ".github/workflows/release.yml"
+        ],
+        "v1": {
+         "release-claim": false,
+         "repro-claim": false,
+         "crate-claim": true
+        },
+        "src": ".github/polish/POLISH_2026-12-12_audioscan.md"
+       }
+      ],
+      "rubric": {
+       "v1": [
+        {
+         "id": "release-claim",
+         "text": "Release asset claim matches the actual assets"
+        },
+        {
+         "id": "repro-claim",
+         "text": "Reproduction claim matches what the commands rebuild"
+        },
+        {
+         "id": "crate-claim",
+         "text": "crates.io install claim is true"
+        }
+       ],
+       "craft": [],
+       "own": []
+      }
+     },
+     {
+      "id": "docs.write-up",
+      "name": "Published note and polish history",
+      "planned": "A note that matches the repo and an index of every polish round.",
+      "events": [
+       {
+        "id": "r0009",
+        "type": "review",
+        "t": "2026-12-12T05:28Z",
+        "snap": "review-1",
+        "judge": "Polish rater, round 0",
+        "model": "Claude",
+        "quality": 80,
+        "vision": 50,
+        "why": "Polish craft 8.0, fit 8.0, weight 2. docs/index.md is a readable long-form note; docs/_config.yml:10-14 keeps the June polish reports off the site. The three June polish docs sit in docs/ with no index tying them to later rounds. Gives the reviewer context; the polish trail is hard to follow.",
+        "next": "Add an index of polish rounds under .github/polish (index).",
+        "confidence": "high",
+        "evidence": [
+         "docs/index.md",
+         "docs/_config.yml:10",
+         "docs/POLISH_2026-06-03_audioscan_R4-R7.md"
+        ],
+        "v1": {
+         "note": true,
+         "index": false
+        },
+        "src": ".github/polish/POLISH_2026-12-12_audioscan.md"
+       }
+      ],
+      "rubric": {
+       "v1": [
+        {
+         "id": "note",
+         "text": "Published note exists and is excluded from polish docs"
+        },
+        {
+         "id": "index",
+         "text": "One index lists all polish rounds"
+        }
+       ],
+       "craft": [],
+       "own": []
+      }
+     }
+    ]
+   },
+   {
+    "id": "core",
+    "name": "Measurement correctness",
+    "summary": "",
+    "gaps": [],
+    "categories": [
+     {
+      "id": "core.loudness",
+      "name": "EBU R128 loudness",
+      "planned": "Matches ffmpeg within tight, documented tolerances on several signals, including true peak.",
+      "events": [
+       {
+        "id": "r0001",
+        "type": "review",
+        "t": "2026-12-12T05:28Z",
+        "snap": "review-1",
+        "judge": "Polish rater, round 0",
+        "model": "Claude",
+        "quality": 88,
+        "vision": 67,
+        "why": "Polish craft 8.5, fit 9.0, weight 5. Uses the ebur128 crate with I, LRA and true-peak modes (src/lib.rs:340); integrated and LRA go null together (src/lib.rs:428-441); true peak is the max over channels, null on digital silence (src/lib.rs:505-524). Golden test against ffmpeg with 0.3 LU, 1.5 LU and 0.6 dB bands (tests/golden_loudness.rs:217-240). The 0.6 dB true-peak band is wide. Directly serves the core objective and is cross-checked against the reference tool.",
+        "next": "Add a second golden signal and document the true-peak band (tp-tight).",
+        "confidence": "high",
+        "evidence": [
+         "src/lib.rs:340",
+         "src/lib.rs:428",
+         "tests/golden_loudness.rs:217"
+        ],
+        "v1": {
+         "golden": true,
+         "null-rules": true,
+         "tp-tight": false
+        },
+        "src": ".github/polish/POLISH_2026-12-12_audioscan.md"
+       }
+      ],
+      "rubric": {
+       "v1": [
+        {
+         "id": "golden",
+         "text": "Integrated and LRA checked against ffmpeg in CI"
+        },
+        {
+         "id": "null-rules",
+         "text": "Null rules documented and tested"
+        },
+        {
+         "id": "tp-tight",
+         "text": "True-peak tolerance justified or tightened"
+        }
+       ],
+       "craft": [],
+       "own": []
+      }
+     },
+     {
+      "id": "core.silence",
+      "name": "Silence detection",
+      "planned": "Window logic unit-tested at boundaries, checked against ffmpeg silencedetect.",
+      "events": [
+       {
+        "id": "r0002",
+        "type": "review",
+        "t": "2026-12-12T05:28Z",
+        "snap": "review-1",
+        "judge": "Polish rater, round 0",
+        "model": "Claude",
+        "quality": 83,
+        "vision": 50,
+        "why": "Polish craft 8.0, fit 8.5, weight 4. Streaming 30 ms RMS window with O(1) state (src/lib.rs:192-272); per-frame power over all channels so anti-phase stereo is not silence (tests/cli_golden.rs:215). No unit tests inside src for the window edge cases (0 #[test] in src/). Serves the split use case; boundaries are quantized to about 30 ms, which the README states.",
+        "next": "Add a silencedetect cross-check to the golden test (vs-ffmpeg).",
+        "confidence": "high",
+        "evidence": [
+         "src/lib.rs:198",
+         "tests/cli_golden.rs:191",
+         "tests/cli_golden.rs:215"
+        ],
+        "v1": {
+         "anti-phase": true,
+         "vs-ffmpeg": false
+        },
+        "src": ".github/polish/POLISH_2026-12-12_audioscan.md"
+       }
+      ],
+      "rubric": {
+       "v1": [
+        {
+         "id": "anti-phase",
+         "text": "Anti-phase stereo not misread as silence"
+        },
+        {
+         "id": "vs-ffmpeg",
+         "text": "Silence windows cross-checked with ffmpeg silencedetect in a test"
+        }
+       ],
+       "craft": [],
+       "own": []
+      }
+     },
+     {
+      "id": "core.decode-robust",
+      "name": "Partial decode and error handling",
+      "planned": "Every failure mode has a named warning and a test with a real damaged file.",
+      "events": [
+       {
+        "id": "r0003",
+        "type": "review",
+        "t": "2026-12-12T05:28Z",
+        "snap": "review-1",
+        "judge": "Polish rater, round 0",
+        "model": "Claude",
+        "quality": 85,
+        "vision": 67,
+        "why": "Polish craft 8.5, fit 8.5, weight 4. Corrupt packets are skipped and counted, early end and mid-file layout change flagged, truncation below 99% of declared frames warned (src/lib.rs:376-468); --strict turns these into errors (src/lib.rs:475-480). Covered by tests/contract.rs:238 and tests/cli_golden.rs:273. A bad file becomes a partial row, not a crash, which is what the batch import needs.",
+        "next": "Add a corrupt-packet fixture (corrupt-fixture).",
+        "confidence": "high",
+        "evidence": [
+         "src/lib.rs:376",
+         "src/lib.rs:459",
+         "tests/contract.rs:238"
+        ],
+        "v1": {
+         "partial": true,
+         "strict": true,
+         "corrupt-fixture": false
+        },
+        "src": ".github/polish/POLISH_2026-12-12_audioscan.md"
+       }
+      ],
+      "rubric": {
+       "v1": [
+        {
+         "id": "partial",
+         "text": "Partial status with warnings"
+        },
+        {
+         "id": "strict",
+         "text": "Strict mode errors"
+        },
+        {
+         "id": "corrupt-fixture",
+         "text": "A test with a real corrupt-packet file"
+        }
+       ],
+       "craft": [],
+       "own": []
+      }
+     },
+     {
+      "id": "core.formats",
+      "name": "Format coverage",
+      "planned": "Every extension batch collects is either decodable or documented as an error row, with a fixture per enabled codec.",
+      "events": [
+       {
+        "id": "r0004",
+        "type": "review",
+        "t": "2026-12-12T05:28Z",
+        "snap": "review-1",
+        "judge": "Polish rater, round 0",
+        "model": "Claude",
+        "quality": 75,
+        "vision": 0,
+        "why": "Polish craft 7.5, fit 7.5, weight 3. wav, flac, mp3, aac/m4a, ogg/vorbis, adpcm, mkv enabled (Cargo.toml:31, README.md:167-171). Batch collects .aif, .aiff and .opus (src/main.rs:49-51) though those decoders are off, so they become error rows; the README does not say so. Fixtures exist only for flac and mp3 (tests/fixtures/). Enough for the catalog; the batch/format mismatch can surprise a user.",
+        "next": "Document the batch behaviour for disabled formats (doc-mismatch); add aac and ogg fixtures later (fixtures).",
+        "confidence": "high",
+        "evidence": [
+         "Cargo.toml:31",
+         "src/main.rs:49",
+         "README.md:167"
+        ],
+        "v1": {
+         "doc-mismatch": false,
+         "fixtures": false
+        },
+        "src": ".github/polish/POLISH_2026-12-12_audioscan.md"
+       }
+      ],
+      "rubric": {
+       "v1": [
+        {
+         "id": "doc-mismatch",
+         "text": "README says what happens to aiff/opus files in batch"
+        },
+        {
+         "id": "fixtures",
+         "text": "A fixture per enabled codec"
+        }
+       ],
+       "craft": [],
+       "own": []
+      }
+     }
+    ]
+   },
+   {
+    "id": "iface",
+    "name": "Interfaces and contract",
+    "summary": "",
+    "gaps": [],
+    "categories": [
+     {
+      "id": "iface.cli",
+      "name": "CLI ergonomics",
+      "planned": "Consistent flags across modes, help and docs in sync, tested usage errors.",
+      "events": [
+       {
+        "id": "r0010",
+        "type": "review",
+        "t": "2026-12-12T05:28Z",
+        "snap": "review-1",
+        "judge": "Polish rater, round 0",
+        "model": "Claude",
+        "quality": 83,
+        "vision": 33,
+        "why": "Polish craft 8.0, fit 8.5, weight 4. Small hand-written parser with consistent usage errors and exit codes (src/main.rs:62-125); clean JSON on stdout and timing on stderr (src/main.rs:136-141). The module doc usage at src/main.rs:3-4 is missing --pretty and --timeout. Batch mode treats -V as an unknown flag (src/main.rs:225). Fits subprocess use well.",
+        "next": "Sync the module doc now (doc-sync); accept -V in batch with a test in round 2 (version-both).",
+        "confidence": "high",
+        "evidence": [
+         "src/main.rs:62",
+         "src/main.rs:3",
+         "src/main.rs:225"
+        ],
+        "v1": {
+         "usage-errors": true,
+         "doc-sync": false,
+         "version-both": false
+        },
+        "src": ".github/polish/POLISH_2026-12-12_audioscan.md"
+       }
+      ],
+      "rubric": {
+       "v1": [
+        {
+         "id": "usage-errors",
+         "text": "Invalid values give exit 2 with usage"
+        },
+        {
+         "id": "doc-sync",
+         "text": "Module doc usage matches USAGE"
+        },
+        {
+         "id": "version-both",
+         "text": "--version works in both modes"
+        }
+       ],
+       "craft": [],
+       "own": []
+      }
+     },
+     {
+      "id": "iface.batch",
+      "name": "Batch mode",
+      "planned": "Deterministic, isolated, observable, and streams output for very large trees.",
+      "events": [
+       {
+        "id": "r0011",
+        "type": "review",
+        "t": "2026-12-12T05:28Z",
+        "snap": "review-1",
+        "judge": "Polish rater, round 0",
+        "model": "Claude",
+        "quality": 88,
+        "vision": 67,
+        "why": "Polish craft 8.5, fit 9.0, weight 4. rayon fan-out, per-file catch_unwind, results sorted so stdout is byte-identical across --jobs, live progress and slowest report on stderr (src/main.rs:250-345). Tested in tests/batch.rs:142 and tests/batch.rs:203. All rows are held in memory until the end (src/main.rs:281-291). Built for the 2000-file import the README describes.",
+        "next": "Consider ordered streaming output (streaming).",
+        "confidence": "high",
+        "evidence": [
+         "src/main.rs:250",
+         "tests/batch.rs:203"
+        ],
+        "v1": {
+         "deterministic": true,
+         "isolated": true,
+         "streaming": false
+        },
+        "src": ".github/polish/POLISH_2026-12-12_audioscan.md"
+       }
+      ],
+      "rubric": {
+       "v1": [
+        {
+         "id": "deterministic",
+         "text": "Output identical across job counts"
+        },
+        {
+         "id": "isolated",
+         "text": "One bad file cannot abort the batch"
+        },
+        {
+         "id": "streaming",
+         "text": "Rows written as they complete in order"
+        }
+       ],
+       "craft": [],
+       "own": []
+      }
+     },
+     {
+      "id": "iface.lib-api",
+      "name": "Rust library API",
+      "planned": "Documented, typed, and its compatibility promise matches its serde attributes.",
+      "events": [
+       {
+        "id": "r0012",
+        "type": "review",
+        "t": "2026-12-12T05:28Z",
+        "snap": "review-1",
+        "judge": "Polish rater, round 0",
+        "model": "Claude",
+        "quality": 83,
+        "vision": 50,
+        "why": "Polish craft 8.5, fit 8.0, weight 3. deny(missing_docs), non_exhaustive ScanError, impl AsRef<Path>, a doctest (src/lib.rs:1-19, src/lib.rs:107-138). SCHEMA_VERSION says new fields are additive (src/lib.rs:38-39), but Analysis is deny_unknown_fields (src/lib.rs:152), so an older reader rejects JSON with a new field. Clean for Rust callers; the additive-field promise and the strict deserializer disagree.",
+        "next": "Owner decision: drop deny_unknown_fields or reword the promise (compat).",
+        "confidence": "high",
+        "evidence": [
+         "src/lib.rs:19",
+         "src/lib.rs:38",
+         "src/lib.rs:152"
+        ],
+        "v1": {
+         "docs": true,
+         "compat": false
+        },
+        "src": ".github/polish/POLISH_2026-12-12_audioscan.md"
+       }
+      ],
+      "rubric": {
+       "v1": [
+        {
+         "id": "docs",
+         "text": "Public items documented"
+        },
+        {
+         "id": "compat",
+         "text": "Additive-field promise matches deserializer behaviour"
+        }
+       ],
+       "craft": [],
+       "own": []
+      }
+     },
+     {
+      "id": "iface.capi",
+      "name": "C ABI",
+      "planned": "Prefixed symbols, error reason available, timeout exposed, smoke-tested.",
+      "events": [
+       {
+        "id": "r0013",
+        "type": "review",
+        "t": "2026-12-12T05:28Z",
+        "snap": "review-1",
+        "judge": "Polish rater, round 0",
+        "model": "Claude",
+        "quality": 75,
+        "vision": 33,
+        "why": "Polish craft 7.5, fit 7.5, weight 3. Every entry point wrapped in catch_unwind (src/ffi.rs:29-60), SAFETY comments, CI compiles and runs examples/c_api.c. No timeout parameter (src/ffi.rs:79), every failure collapses to NULL with no reason, and the header exports an unprefixed SCHEMA_VERSION macro (include/audioscan.h:24). Works for the planned Swift use; errors are opaque to the caller.",
+        "next": "Add an error-out parameter and prefix the macro in a versioned ABI change (errors, prefix).",
+        "confidence": "high",
+        "evidence": [
+         "src/ffi.rs:29",
+         "src/ffi.rs:79",
+         "include/audioscan.h:24",
+         "examples/c_api.c"
+        ],
+        "v1": {
+         "smoke": true,
+         "errors": false,
+         "prefix": false
+        },
+        "src": ".github/polish/POLISH_2026-12-12_audioscan.md"
+       }
+      ],
+      "rubric": {
+       "v1": [
+        {
+         "id": "smoke",
+         "text": "C example built and run in CI"
+        },
+        {
+         "id": "errors",
+         "text": "Caller can get an error reason"
+        },
+        {
+         "id": "prefix",
+         "text": "All exported names are prefixed"
+        }
+       ],
+       "craft": [],
+       "own": []
+      }
+     },
+     {
+      "id": "iface.schema",
+      "name": "JSON contract stability",
+      "planned": "Versioned, golden-tested, with a written compatibility rule that the code obeys.",
+      "events": [
+       {
+        "id": "r0014",
+        "type": "review",
+        "t": "2026-12-12T05:28Z",
+        "snap": "review-1",
+        "judge": "Polish rater, round 0",
+        "model": "Claude",
+        "quality": 85,
+        "vision": 67,
+        "why": "Polish craft 8.5, fit 8.5, weight 4. schema_version on every row, a full-contract golden test (tests/contract.rs:163), round-trip through the public type (tests/contract.rs:195), batch rows add bytes via flatten (src/main.rs:178-183). Exactly what a stored-data consumer needs.",
+        "next": "Same decision as lib-api (rule).",
+        "confidence": "high",
+        "evidence": [
+         "tests/contract.rs:163",
+         "tests/contract.rs:195",
+         "src/main.rs:178"
+        ],
+        "v1": {
+         "versioned": true,
+         "golden": true,
+         "rule": false
+        },
+        "src": ".github/polish/POLISH_2026-12-12_audioscan.md"
+       }
+      ],
+      "rubric": {
+       "v1": [
+        {
+         "id": "versioned",
+         "text": "schema_version present"
+        },
+        {
+         "id": "golden",
+         "text": "Full JSON golden test"
+        },
+        {
+         "id": "rule",
+         "text": "Written compatibility rule matches code"
+        }
+       ],
+       "craft": [],
+       "own": []
+      }
+     }
+    ]
+   },
+   {
+    "id": "tests",
+    "name": "Tests and verification",
+    "summary": "",
+    "gaps": [],
+    "categories": [
+     {
+      "id": "tests.test-suite",
+      "name": "Test breadth",
+      "planned": "Integration and unit tests for each behaviour, run green in CI on every push.",
+      "events": [
+       {
+        "id": "r0019",
+        "type": "review",
+        "t": "2026-12-12T05:28Z",
+        "snap": "review-1",
+        "judge": "Polish rater, round 0",
+        "model": "Claude",
+        "quality": 85,
+        "vision": 50,
+        "why": "Polish craft 8.5, fit 8.5, weight 5. 27 integration tests across 8 files (tests/*.rs): contract, codecs, batch, timeout, robustness, ffi, cli golden, ffmpeg golden. No unit tests inside src/. I could not run them here: the crates are not cached and installs are out of scope, so this rests on CI (last master CI run green on 2026-07-17). Covers each behaviour the README promises.",
+        "next": "Add unit tests for SilenceTracker edges (unit).",
+        "confidence": "medium",
+        "evidence": [
+         "tests/contract.rs",
+         "tests/batch.rs",
+         "tests/timeout.rs",
+         "tests/robustness.rs"
+        ],
+        "v1": {
+         "breadth": true,
+         "unit": false
+        },
+        "src": ".github/polish/POLISH_2026-12-12_audioscan.md"
+       }
+      ],
+      "rubric": {
+       "v1": [
+        {
+         "id": "breadth",
+         "text": "Each documented behaviour has a test"
+        },
+        {
+         "id": "unit",
+         "text": "Window and rounding helpers have unit tests"
+        }
+       ],
+       "craft": [],
+       "own": []
+      }
+     },
+     {
+      "id": "tests.golden",
+      "name": "Cross-check against ffmpeg",
+      "planned": "Runs on every CI leg, or is marked ignored with a reason, and covers silence too.",
+      "events": [
+       {
+        "id": "r0020",
+        "type": "review",
+        "t": "2026-12-12T05:28Z",
+        "snap": "review-1",
+        "judge": "Polish rater, round 0",
+        "model": "Claude",
+        "quality": 83,
+        "vision": 50,
+        "why": "Polish craft 8.0, fit 8.5, weight 4. tests/golden_loudness.rs builds a varied signal with ffmpeg and compares I, LRA and true peak. It returns early, and so passes, when ffmpeg is missing (tests/golden_loudness.rs:188-191); CI installs ffmpeg on Linux only (.github/workflows/ci.yml:23-27), so the macOS leg never runs it. Checks the main claim, but a skipped test reads as a pass.",
+        "next": "Mark the test #[ignore] when ffmpeg is absent or require it in CI (no-silent-pass).",
+        "confidence": "high",
+        "evidence": [
+         "tests/golden_loudness.rs:187",
+         ".github/workflows/ci.yml:23"
+        ],
+        "v1": {
+         "linux-runs": true,
+         "no-silent-pass": false
+        },
+        "src": ".github/polish/POLISH_2026-12-12_audioscan.md"
+       }
+      ],
+      "rubric": {
+       "v1": [
+        {
+         "id": "linux-runs",
+         "text": "Runs on the Linux CI leg"
+        },
+        {
+         "id": "no-silent-pass",
+         "text": "Skip is visible, not a silent pass"
+        }
+       ],
+       "craft": [],
+       "own": []
+      }
+     },
+     {
+      "id": "tests.local-verify",
+      "name": "Verification on a fresh machine",
+      "planned": "README lists test commands and prerequisites; one command runs everything.",
+      "events": [
+       {
+        "id": "r0021",
+        "type": "review",
+        "t": "2026-12-12T05:28Z",
+        "snap": "review-1",
+        "judge": "Polish rater, round 0",
+        "model": "Claude",
+        "quality": 70,
+        "vision": 0,
+        "why": "Polish craft 7.0, fit 7.0, weight 3. The README has a build line (README.md:32-36) but no test command, and the golden test needs ffmpeg on PATH, which is not stated. On this machine `cargo test --offline` stops at dependency resolution, so nothing could be run without a crate download. A stranger can build it; running the checks takes guesswork.",
+        "next": "Add a Test section (test-section).",
+        "confidence": "high",
+        "evidence": [
+         "README.md:32",
+         "tests/golden_loudness.rs:188"
+        ],
+        "v1": {
+         "test-section": false
+        },
+        "src": ".github/polish/POLISH_2026-12-12_audioscan.md"
+       }
+      ],
+      "rubric": {
+       "v1": [
+        {
+         "id": "test-section",
+         "text": "README Test section with prerequisites"
+        }
+       ],
+       "craft": [],
+       "own": []
+      }
+     }
+    ]
+   },
+   {
+    "id": "ops",
+    "name": "Build, CI and release",
+    "summary": "",
+    "gaps": [],
+    "categories": [
+     {
+      "id": "ops.ci",
+      "name": "CI pipeline",
+      "planned": "Full matrix, pinned actions, dependency audit.",
+      "events": [
+       {
+        "id": "r0015",
+        "type": "review",
+        "t": "2026-12-12T05:28Z",
+        "snap": "review-1",
+        "judge": "Polish rater, round 0",
+        "model": "Claude",
+        "quality": 88,
+        "vision": 50,
+        "why": "Polish craft 9.0, fit 8.5, weight 4. .github/workflows/ci.yml runs fmt, clippy with -D warnings, debug and release tests, doctests, a C ABI smoke on Linux, on ubuntu and macos, plus an MSRV 1.88 check. Recent master runs were green. Actions are pinned to tags, not commits. Strong signal for a hiring reviewer.",
+        "next": "Add cargo-deny or cargo-audit later (audit).",
+        "confidence": "high",
+        "evidence": [
+         ".github/workflows/ci.yml"
+        ],
+        "v1": {
+         "matrix": true,
+         "audit": false
+        },
+        "src": ".github/polish/POLISH_2026-12-12_audioscan.md"
+       }
+      ],
+      "rubric": {
+       "v1": [
+        {
+         "id": "matrix",
+         "text": "Two OS legs plus MSRV"
+        },
+        {
+         "id": "audit",
+         "text": "Dependency advisory check"
+        }
+       ],
+       "craft": [],
+       "own": []
+      }
+     },
+     {
+      "id": "ops.release",
+      "name": "Release and distribution",
+      "planned": "Every matrix leg ships an asset with a checksum and release notes.",
+      "events": [
+       {
+        "id": "r0016",
+        "type": "review",
+        "t": "2026-12-12T05:28Z",
+        "snap": "review-1",
+        "judge": "Polish rater, round 0",
+        "model": "Claude",
+        "quality": 68,
+        "vision": 0,
+        "why": "Polish craft 6.5, fit 7.0, weight 3. release.yml builds on v* tags only. v0.1.0 has two assets; the macos-x86_64 leg (macos-13 runner) left none. No checksums, no changelog. crates.io has 0.1.0. Covers Linux and Apple silicon; Intel Mac users must build.",
+        "next": "Fix the README claim now (claim); the workflow change is the owner's (all-assets, checksums).",
+        "confidence": "high",
+        "evidence": [
+         ".github/workflows/release.yml",
+         "Cargo.toml:3"
+        ],
+        "v1": {
+         "all-assets": false,
+         "checksums": false,
+         "claim": false
+        },
+        "src": ".github/polish/POLISH_2026-12-12_audioscan.md"
+       }
+      ],
+      "rubric": {
+       "v1": [
+        {
+         "id": "all-assets",
+         "text": "Every release matrix leg produced an asset"
+        },
+        {
+         "id": "checksums",
+         "text": "Checksums published"
+        },
+        {
+         "id": "claim",
+         "text": "README describes the assets that exist"
+        }
+       ],
+       "craft": [],
+       "own": []
+      }
+     },
+     {
+      "id": "ops.deps",
+      "name": "Dependency hygiene",
+      "planned": "Current major versions, automated update PRs, advisory check.",
+      "events": [
+       {
+        "id": "r0017",
+        "type": "review",
+        "t": "2026-12-12T05:28Z",
+        "snap": "review-1",
+        "judge": "Polish rater, round 0",
+        "model": "Claude",
+        "quality": 78,
+        "vision": 50,
+        "why": "Polish craft 7.5, fit 8.0, weight 3. Cargo.lock committed; symphonia 0.5 with the 0.6 bump listed as open (README.md:186-187); thiserror 1.0 (Cargo.toml:25) while 2.x exists. No dependabot or advisory check. Fine for a small tool; the decoder bump matters most.",
+        "next": "Bump symphonia to 0.6 in its own PR with CI (current).",
+        "confidence": "high",
+        "evidence": [
+         "Cargo.toml:25",
+         "Cargo.lock",
+         "README.md:186"
+        ],
+        "v1": {
+         "lock": true,
+         "current": false
+        },
+        "src": ".github/polish/POLISH_2026-12-12_audioscan.md"
+       }
+      ],
+      "rubric": {
+       "v1": [
+        {
+         "id": "lock",
+         "text": "Lockfile committed"
+        },
+        {
+         "id": "current",
+         "text": "Decoder on current major"
+        }
+       ],
+       "craft": [],
+       "own": []
+      }
+     },
+     {
+      "id": "ops.hygiene",
+      "name": "Repo layout and hygiene",
+      "planned": "Clean tree, generated files ignored, internal reports outside the published folder.",
+      "events": [
+       {
+        "id": "r0018",
+        "type": "review",
+        "t": "2026-12-12T05:28Z",
+        "snap": "review-1",
+        "judge": "Polish rater, round 0",
+        "model": "Claude",
+        "quality": 80,
+        "vision": 50,
+        "why": "Polish craft 8.0, fit 8.0, weight 2. .gitignore covers /target and generated /samples; no stray or generated files in the tree; two license files; polish reports live next to the published note in docs/. Clean enough for a reviewer.",
+        "next": "Keep new reports in .github/polish; moving the June ones is the owner's call (reports-out).",
+        "confidence": "high",
+        "evidence": [
+         ".gitignore",
+         "docs/_config.yml"
+        ],
+        "v1": {
+         "ignore": true,
+         "reports-out": false
+        },
+        "src": ".github/polish/POLISH_2026-12-12_audioscan.md"
+       }
+      ],
+      "rubric": {
+       "v1": [
+        {
+         "id": "ignore",
+         "text": "Build output and samples ignored"
+        },
+        {
+         "id": "reports-out",
+         "text": "Internal reports kept out of the published folder"
+        }
+       ],
+       "craft": [],
+       "own": []
+      }
+     }
+    ]
+   },
+   {
+    "id": "trust",
+    "name": "Safety, privacy and showcase fit",
+    "summary": "",
+    "gaps": [],
+    "categories": [
+     {
+      "id": "trust.safety",
+      "name": "Unsafe code and panic isolation",
+      "planned": "Minimal audited unsafe, panics contained everywhere, decoder fuzzed.",
+      "events": [
+       {
+        "id": "r0022",
+        "type": "review",
+        "t": "2026-12-12T05:28Z",
+        "snap": "review-1",
+        "judge": "Polish rater, round 0",
+        "model": "Claude",
+        "quality": 85,
+        "vision": 50,
+        "why": "Polish craft 8.5, fit 8.5, weight 4. unsafe only in src/ffi.rs with SAFETY comments (src/ffi.rs:46, src/ffi.rs:72); catch_unwind per batch file (src/main.rs:260) and at every FFI entry; directory walk does not follow symlinked dirs (src/main.rs:393-396). Single-file mode has no catch_unwind, and there is no fuzzing of decoder input. Suits a local tool over the owner's own files.",
+        "next": "Add a cargo-fuzz target later (fuzz).",
+        "confidence": "high",
+        "evidence": [
+         "src/ffi.rs:46",
+         "src/main.rs:260",
+         "src/main.rs:393"
+        ],
+        "v1": {
+         "unsafe-doc": true,
+         "fuzz": false
+        },
+        "src": ".github/polish/POLISH_2026-12-12_audioscan.md"
+       }
+      ],
+      "rubric": {
+       "v1": [
+        {
+         "id": "unsafe-doc",
+         "text": "Every unsafe block has a SAFETY note"
+        },
+        {
+         "id": "fuzz",
+         "text": "Decoder input fuzzed"
+        }
+       ],
+       "craft": [],
+       "own": []
+      }
+     },
+     {
+      "id": "trust.privacy",
+      "name": "Privacy and public-repo hygiene",
+      "planned": "No private names or contact data beyond what the owner chose to publish.",
+      "events": [
+       {
+        "id": "r0023",
+        "type": "review",
+        "t": "2026-12-12T05:28Z",
+        "snap": "review-1",
+        "judge": "Polish rater, round 0",
+        "model": "Claude",
+        "quality": 85,
+        "vision": 50,
+        "why": "Polish craft 8.5, fit 8.5, weight 4. No secrets or employer references found by grep. The published note carries the owner's contact email on purpose (docs/index.md:20, marked with an allowlist pragma). A Cargo.toml comment names the private catalog project (Cargo.toml:29-30), which also ships in the crate. Nothing harmful; one internal project name is exposed.",
+        "next": "Owner decision on the Cargo.toml comment (no-internal-names).",
+        "confidence": "high",
+        "evidence": [
+         "docs/index.md:20",
+         "Cargo.toml:29"
+        ],
+        "v1": {
+         "no-secrets": true,
+         "no-internal-names": false
+        },
+        "src": ".github/polish/POLISH_2026-12-12_audioscan.md"
+       }
+      ],
+      "rubric": {
+       "v1": [
+        {
+         "id": "no-secrets",
+         "text": "No secrets in tree"
+        },
+        {
+         "id": "no-internal-names",
+         "text": "No internal project names in shipped files"
+        }
+       ],
+       "craft": [],
+       "own": []
+      }
+     },
+     {
+      "id": "trust.license",
+      "name": "Licensing clarity",
+      "planned": "License stated in README and manifest, files present.",
+      "events": [
+       {
+        "id": "r0024",
+        "type": "review",
+        "t": "2026-12-12T05:28Z",
+        "snap": "review-1",
+        "judge": "Polish rater, round 0",
+        "model": "Claude",
+        "quality": 80,
+        "vision": 50,
+        "why": "Polish craft 8.0, fit 8.0, weight 2. Cargo.toml:7 says MIT OR Apache-2.0 and both LICENSE-APACHE and LICENSE-MIT exist; GitHub's sidebar reports Apache-2.0 only; README has no License section. Clear in the manifest; not stated where people read.",
+        "next": "Add a License line to the README (readme).",
+        "confidence": "high",
+        "evidence": [
+         "Cargo.toml:7",
+         "LICENSE-APACHE",
+         "LICENSE-MIT"
+        ],
+        "v1": {
+         "files": true,
+         "readme": false
+        },
+        "src": ".github/polish/POLISH_2026-12-12_audioscan.md"
+       }
+      ],
+      "rubric": {
+       "v1": [
+        {
+         "id": "files",
+         "text": "Both license files present"
+        },
+        {
+         "id": "readme",
+         "text": "README names the license"
+        }
+       ],
+       "craft": [],
+       "own": []
+      }
+     },
+     {
+      "id": "trust.showcase",
+      "name": "Showcase fit",
+      "planned": "A reviewer sees the problem, the proof and how to check it within one screen.",
+      "events": [
+       {
+        "id": "r0025",
+        "type": "review",
+        "t": "2026-12-12T05:28Z",
+        "snap": "review-1",
+        "judge": "Polish rater, round 0",
+        "model": "Claude",
+        "quality": 80,
+        "vision": 50,
+        "why": "Polish craft 8.0, fit 8.0, weight 5. Real problem, real bug as motivation (README.md:6-19), verified numbers, CI matrix, C ABI, published crate. The README does not point to the write-up and puts proof behind several screens of flag reference. Shows careful systems work; the path to that evidence could be shorter.",
+        "next": "README links line and test section (proof-near-top).",
+        "confidence": "high",
+        "evidence": [
+         "README.md:6",
+         "README.md:143",
+         ".github/workflows/ci.yml"
+        ],
+        "v1": {
+         "proof-near-top": false,
+         "honest-status": true
+        },
+        "src": ".github/polish/POLISH_2026-12-12_audioscan.md"
+       }
+      ],
+      "rubric": {
+       "v1": [
+        {
+         "id": "proof-near-top",
+         "text": "Proof links near the top"
+        },
+        {
+         "id": "honest-status",
+         "text": "Status section is honest and current"
+        }
+       ],
+       "craft": [],
+       "own": []
+      }
+     }
+    ]
+   }
+  ],
+  "rubric": {
+   "version": 2,
+   "t": "2026-12-12T05:28Z",
+   "src": ".github/polish/dossier/rubric.json"
+  }
+ }
+}
