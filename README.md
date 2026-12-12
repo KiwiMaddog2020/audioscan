@@ -3,6 +3,12 @@
 Decode an audio file once and report its format, EBU R128 loudness, and silence
 windows as JSON. One fast native pass instead of two or three `ffmpeg` shellouts.
 
+Rust, about 1,000 lines. Published on [crates.io](https://crates.io/crates/audioscan).
+Loudness is checked against ffmpeg's own meter ([Validation](#validation)), 27
+integration tests run in [CI](.github/workflows/ci.yml) on Linux and macOS
+([Test](#test)), and there is a short
+[write-up](https://kiwimaddog2020.github.io/audioscan/) on how it was built.
+
 ## Why
 
 I mix and master music, and a private catalog of mine needs two boring things
@@ -26,13 +32,33 @@ cargo install audioscan
 
 That installs the `audioscan` binary from crates.io. To install the latest from
 source without cloning, use `cargo install --git https://github.com/KiwiMaddog2020/audioscan`.
-Prebuilt macOS and Linux binaries are attached to each
-[release](https://github.com/KiwiMaddog2020/audioscan/releases).
+Prebuilt binaries for Linux (x86_64) and macOS (Apple silicon) are attached to
+the [v0.1.0 release](https://github.com/KiwiMaddog2020/audioscan/releases).
+Intel Macs build from source.
 
 ## Build
 
 ```bash
 cargo build --release      # binary at target/release/audioscan
+```
+
+## Test
+
+```bash
+cargo fmt --check
+cargo clippy --all-targets --all-features -- -D warnings
+cargo test --all-targets
+```
+
+These are the same checks CI runs (`.github/workflows/ci.yml`). The ffmpeg
+cross-check in `tests/golden_loudness.rs` needs `ffmpeg` on `PATH`; without it
+that test prints a skip line and returns early, so install ffmpeg to actually run
+it. The C interface smoke test needs a C compiler:
+
+```bash
+cargo build --features capi
+cc examples/c_api.c -Iinclude -Ltarget/debug -laudioscan -o /tmp/c_api_demo
+LD_LIBRARY_PATH=target/debug /tmp/c_api_demo tests/fixtures/tone_1khz_1s.flac
 ```
 
 ## Use
@@ -152,13 +178,24 @@ Checked against ffmpeg's `ebur128` filter on generated signals:
 | varied -6/-18/-3/-14/-9 dBFS | integrated | -9.46 LUFS | -9.5 LUFS |
 | | loudness range | 11.0 LU | 11.0 LU |
 
-Reproduce:
+Reproduce the first signal (tone plus silence):
 
 ```bash
 python3 tools/make_signal.py samples/signal.wav
 cargo run -- samples/signal.wav
 ffmpeg -hide_banner -nostats -i samples/signal.wav -af ebur128 -f null -
 ```
+
+The varied-level signal is built with ffmpeg inside `tests/golden_loudness.rs`,
+which runs both tools on it and fails if integrated loudness, loudness range or
+true peak drift outside a set tolerance. Run it with ffmpeg on `PATH`:
+
+```bash
+cargo test --test golden_loudness -- --nocapture
+```
+
+The ffmpeg column for both signals was rechecked with ffmpeg 6.1 on 2026-12-12
+and still reads -6.3 LUFS and -9.5 LUFS / 11.0 LU.
 
 Note: LRA only agrees on signals with real loudness variation. On a degenerate
 two-level signal the percentile gating is unstable in both tools and they
@@ -169,6 +206,10 @@ disagree, which is expected, not a bug.
 Enabled: wav, flac, mp3, aac/m4a, ogg/vorbis, adpcm, mkv (symphonia defaults plus
 `mp3`, `aac`, `isomp4`). Not yet enabled: aiff, alac, opus. Add the feature in
 `Cargo.toml` when a recording needs it.
+
+Batch mode already collects `.aif`, `.aiff` and `.opus` files, so until those
+decoders are enabled each such file shows up as an error row in the JSONL output
+rather than being skipped silently.
 
 ## Status and next steps
 
@@ -185,3 +226,8 @@ the same core directly with no subprocess.
 
 Still open:
 - bump `symphonia` to 0.6
+
+## License
+
+Dual-licensed under either of [MIT](LICENSE-MIT) or [Apache-2.0](LICENSE-APACHE),
+at your option.
