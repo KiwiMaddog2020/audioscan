@@ -1,0 +1,205 @@
+{
+  "game": "audioscan",
+  "title": "audioscan",
+  "eyebrow": "Polish dossier",
+  "areas": [
+    {
+      "id": "docs",
+      "name": "Documentation and claims",
+      "weight": 20,
+      "why": "A reviewer opening the repo cold reads the README and the numbers first.",
+      "rows": [
+        {
+          "id": "readme-first",
+          "name": "README first screen",
+          "weight": 5,
+          "planned": "What, why, how to run, how to test, one verified result and status, all reachable from the top."
+        },
+        {
+          "id": "usage-ref",
+          "name": "Usage and output reference",
+          "weight": 4,
+          "planned": "Every flag and field documented, with no gap between help text, module docs and README."
+        },
+        {
+          "id": "validation-docs",
+          "name": "Validation and reproduction",
+          "weight": 5,
+          "planned": "Each table row names the command or test that reproduces it, and the README says which side was rechecked when."
+        },
+        {
+          "id": "claims",
+          "name": "Claims match the repo",
+          "weight": 4,
+          "planned": "Every factual sentence in README and note matches the repo, release page or a test."
+        },
+        {
+          "id": "write-up",
+          "name": "Published note and polish history",
+          "weight": 2,
+          "planned": "A note that matches the repo and an index of every polish round."
+        }
+      ]
+    },
+    {
+      "id": "core",
+      "name": "Measurement correctness",
+      "weight": 16,
+      "why": "The tool exists to produce loudness and silence numbers a catalog can trust.",
+      "rows": [
+        {
+          "id": "loudness",
+          "name": "EBU R128 loudness",
+          "weight": 5,
+          "planned": "Matches ffmpeg within tight, documented tolerances on several signals, including true peak."
+        },
+        {
+          "id": "silence",
+          "name": "Silence detection",
+          "weight": 4,
+          "planned": "Window logic unit-tested at boundaries, checked against ffmpeg silencedetect."
+        },
+        {
+          "id": "decode-robust",
+          "name": "Partial decode and error handling",
+          "weight": 4,
+          "planned": "Every failure mode has a named warning and a test with a real damaged file."
+        },
+        {
+          "id": "formats",
+          "name": "Format coverage",
+          "weight": 3,
+          "planned": "Every extension batch collects is either decodable or documented as an error row, with a fixture per enabled codec."
+        }
+      ]
+    },
+    {
+      "id": "iface",
+      "name": "Interfaces and contract",
+      "weight": 18,
+      "why": "Callers use it as a CLI, a batch job, a Rust library and a C library.",
+      "rows": [
+        {
+          "id": "cli",
+          "name": "CLI ergonomics",
+          "weight": 4,
+          "planned": "Consistent flags across modes, help and docs in sync, tested usage errors."
+        },
+        {
+          "id": "batch",
+          "name": "Batch mode",
+          "weight": 4,
+          "planned": "Deterministic, isolated, observable, and streams output for very large trees."
+        },
+        {
+          "id": "lib-api",
+          "name": "Rust library API",
+          "weight": 3,
+          "planned": "Documented, typed, and its compatibility promise matches its serde attributes."
+        },
+        {
+          "id": "capi",
+          "name": "C ABI",
+          "weight": 3,
+          "planned": "Prefixed symbols, error reason available, timeout exposed, smoke-tested."
+        },
+        {
+          "id": "schema",
+          "name": "JSON contract stability",
+          "weight": 4,
+          "planned": "Versioned, golden-tested, with a written compatibility rule that the code obeys."
+        }
+      ]
+    },
+    {
+      "id": "tests",
+      "name": "Tests and verification",
+      "weight": 12,
+      "why": "Proof that the numbers are right is the point of the tool.",
+      "rows": [
+        {
+          "id": "test-suite",
+          "name": "Test breadth",
+          "weight": 5,
+          "planned": "Integration and unit tests for each behaviour, run green in CI on every push."
+        },
+        {
+          "id": "golden",
+          "name": "Cross-check against ffmpeg",
+          "weight": 4,
+          "planned": "Runs on every CI leg, or is marked ignored with a reason, and covers silence too."
+        },
+        {
+          "id": "local-verify",
+          "name": "Verification on a fresh machine",
+          "weight": 3,
+          "planned": "README lists test commands and prerequisites; one command runs everything."
+        }
+      ]
+    },
+    {
+      "id": "ops",
+      "name": "Build, CI and release",
+      "weight": 12,
+      "why": "Signals that the work is maintained, not a one-off.",
+      "rows": [
+        {
+          "id": "ci",
+          "name": "CI pipeline",
+          "weight": 4,
+          "planned": "Full matrix, pinned actions, dependency audit."
+        },
+        {
+          "id": "release",
+          "name": "Release and distribution",
+          "weight": 3,
+          "planned": "Every matrix leg ships an asset with a checksum and release notes."
+        },
+        {
+          "id": "deps",
+          "name": "Dependency hygiene",
+          "weight": 3,
+          "planned": "Current major versions, automated update PRs, advisory check."
+        },
+        {
+          "id": "hygiene",
+          "name": "Repo layout and hygiene",
+          "weight": 2,
+          "planned": "Clean tree, generated files ignored, internal reports outside the published folder."
+        }
+      ]
+    },
+    {
+      "id": "trust",
+      "name": "Safety, privacy and showcase fit",
+      "weight": 15,
+      "why": "Public repo on a portfolio: it must be safe to read and worth reading.",
+      "rows": [
+        {
+          "id": "safety",
+          "name": "Unsafe code and panic isolation",
+          "weight": 4,
+          "planned": "Minimal audited unsafe, panics contained everywhere, decoder fuzzed."
+        },
+        {
+          "id": "privacy",
+          "name": "Privacy and public-repo hygiene",
+          "weight": 4,
+          "planned": "No private names or contact data beyond what the owner chose to publish."
+        },
+        {
+          "id": "license",
+          "name": "Licensing clarity",
+          "weight": 2,
+          "planned": "License stated in README and manifest, files present."
+        },
+        {
+          "id": "showcase",
+          "name": "Showcase fit",
+          "weight": 5,
+          "planned": "A reviewer sees the problem, the proof and how to check it within one screen."
+        }
+      ]
+    }
+  ]
+}

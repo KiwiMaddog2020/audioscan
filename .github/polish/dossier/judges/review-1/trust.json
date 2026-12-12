@@ -1,0 +1,76 @@
+{
+  "snap": "review-1",
+  "area": "trust",
+  "judge": "Polish rater, round 0",
+  "model": "Claude",
+  "src": ".github/polish/POLISH_2026-12-12_audioscan.md",
+  "rows": [
+    {
+      "id": "trust.safety",
+      "quality": 85,
+      "vision": 0,
+      "why": "Polish craft 8.5, fit 8.5, weight 4. unsafe only in src/ffi.rs with SAFETY comments (src/ffi.rs:46, src/ffi.rs:72); catch_unwind per batch file (src/main.rs:260) and at every FFI entry; directory walk does not follow symlinked dirs (src/main.rs:393-396). Single-file mode has no catch_unwind, and there is no fuzzing of decoder input. Suits a local tool over the owner's own files.",
+      "next": "Add a cargo-fuzz target later (fuzz).",
+      "confidence": "high",
+      "evidence": [
+        "src/ffi.rs:46",
+        "src/main.rs:260",
+        "src/main.rs:393"
+      ],
+      "v1": {
+        "unsafe-doc": true,
+        "fuzz": false
+      }
+    },
+    {
+      "id": "trust.privacy",
+      "quality": 85,
+      "vision": 0,
+      "why": "Polish craft 8.5, fit 8.5, weight 4. No secrets or employer references found by grep. The published note carries the owner's contact email on purpose (docs/index.md:20, marked with an allowlist pragma). A Cargo.toml comment names the private catalog project (Cargo.toml:29-30), which also ships in the crate. Nothing harmful; one internal project name is exposed.",
+      "next": "Owner decision on the Cargo.toml comment (no-internal-names).",
+      "confidence": "high",
+      "evidence": [
+        "docs/index.md:20",
+        "Cargo.toml:29"
+      ],
+      "v1": {
+        "no-secrets": true,
+        "no-internal-names": false
+      }
+    },
+    {
+      "id": "trust.license",
+      "quality": 80,
+      "vision": 0,
+      "why": "Polish craft 8.0, fit 8.0, weight 2. Cargo.toml:7 says MIT OR Apache-2.0 and both LICENSE-APACHE and LICENSE-MIT exist; GitHub's sidebar reports Apache-2.0 only; README has no License section. Clear in the manifest; not stated where people read.",
+      "next": "Add a License line to the README (readme).",
+      "confidence": "high",
+      "evidence": [
+        "Cargo.toml:7",
+        "LICENSE-APACHE",
+        "LICENSE-MIT"
+      ],
+      "v1": {
+        "files": true,
+        "readme": false
+      }
+    },
+    {
+      "id": "trust.showcase",
+      "quality": 80,
+      "vision": 0,
+      "why": "Polish craft 8.0, fit 8.0, weight 5. Real problem, real bug as motivation (README.md:6-19), verified numbers, CI matrix, C ABI, published crate. The README does not point to the write-up and puts proof behind several screens of flag reference. Shows careful systems work; the path to that evidence could be shorter.",
+      "next": "README links line and test section (proof-near-top).",
+      "confidence": "high",
+      "evidence": [
+        "README.md:6",
+        "README.md:143",
+        ".github/workflows/ci.yml"
+      ],
+      "v1": {
+        "proof-near-top": false,
+        "honest-status": true
+      }
+    }
+  ]
+}

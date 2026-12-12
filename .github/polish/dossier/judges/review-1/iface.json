@@ -1,0 +1,98 @@
+{
+  "snap": "review-1",
+  "area": "iface",
+  "judge": "Polish rater, round 0",
+  "model": "Claude",
+  "src": ".github/polish/POLISH_2026-12-12_audioscan.md",
+  "rows": [
+    {
+      "id": "iface.cli",
+      "quality": 83,
+      "vision": 0,
+      "why": "Polish craft 8.0, fit 8.5, weight 4. Small hand-written parser with consistent usage errors and exit codes (src/main.rs:62-125); clean JSON on stdout and timing on stderr (src/main.rs:136-141). The module doc usage at src/main.rs:3-4 is missing --pretty and --timeout. Batch mode treats -V as an unknown flag (src/main.rs:225). Fits subprocess use well.",
+      "next": "Sync the module doc now (doc-sync); accept -V in batch with a test in round 2 (version-both).",
+      "confidence": "high",
+      "evidence": [
+        "src/main.rs:62",
+        "src/main.rs:3",
+        "src/main.rs:225"
+      ],
+      "v1": {
+        "usage-errors": true,
+        "doc-sync": false,
+        "version-both": false
+      }
+    },
+    {
+      "id": "iface.batch",
+      "quality": 88,
+      "vision": 0,
+      "why": "Polish craft 8.5, fit 9.0, weight 4. rayon fan-out, per-file catch_unwind, results sorted so stdout is byte-identical across --jobs, live progress and slowest report on stderr (src/main.rs:250-345). Tested in tests/batch.rs:142 and tests/batch.rs:203. All rows are held in memory until the end (src/main.rs:281-291). Built for the 2000-file import the README describes.",
+      "next": "Consider ordered streaming output (streaming).",
+      "confidence": "high",
+      "evidence": [
+        "src/main.rs:250",
+        "tests/batch.rs:203"
+      ],
+      "v1": {
+        "deterministic": true,
+        "isolated": true,
+        "streaming": false
+      }
+    },
+    {
+      "id": "iface.lib-api",
+      "quality": 83,
+      "vision": 0,
+      "why": "Polish craft 8.5, fit 8.0, weight 3. deny(missing_docs), non_exhaustive ScanError, impl AsRef<Path>, a doctest (src/lib.rs:1-19, src/lib.rs:107-138). SCHEMA_VERSION says new fields are additive (src/lib.rs:38-39), but Analysis is deny_unknown_fields (src/lib.rs:152), so an older reader rejects JSON with a new field. Clean for Rust callers; the additive-field promise and the strict deserializer disagree.",
+      "next": "Owner decision: drop deny_unknown_fields or reword the promise (compat).",
+      "confidence": "high",
+      "evidence": [
+        "src/lib.rs:19",
+        "src/lib.rs:38",
+        "src/lib.rs:152"
+      ],
+      "v1": {
+        "docs": true,
+        "compat": false
+      }
+    },
+    {
+      "id": "iface.capi",
+      "quality": 75,
+      "vision": 0,
+      "why": "Polish craft 7.5, fit 7.5, weight 3. Every entry point wrapped in catch_unwind (src/ffi.rs:29-60), SAFETY comments, CI compiles and runs examples/c_api.c. No timeout parameter (src/ffi.rs:79), every failure collapses to NULL with no reason, and the header exports an unprefixed SCHEMA_VERSION macro (include/audioscan.h:24). Works for the planned Swift use; errors are opaque to the caller.",
+      "next": "Add an error-out parameter and prefix the macro in a versioned ABI change (errors, prefix).",
+      "confidence": "high",
+      "evidence": [
+        "src/ffi.rs:29",
+        "src/ffi.rs:79",
+        "include/audioscan.h:24",
+        "examples/c_api.c"
+      ],
+      "v1": {
+        "smoke": true,
+        "errors": false,
+        "prefix": false
+      }
+    },
+    {
+      "id": "iface.schema",
+      "quality": 85,
+      "vision": 0,
+      "why": "Polish craft 8.5, fit 8.5, weight 4. schema_version on every row, a full-contract golden test (tests/contract.rs:163), round-trip through the public type (tests/contract.rs:195), batch rows add bytes via flatten (src/main.rs:178-183). Exactly what a stored-data consumer needs.",
+      "next": "Same decision as lib-api (rule).",
+      "confidence": "high",
+      "evidence": [
+        "tests/contract.rs:163",
+        "tests/contract.rs:195",
+        "src/main.rs:178"
+      ],
+      "v1": {
+        "versioned": true,
+        "golden": true,
+        "rule": false
+      }
+    }
+  ]
+}

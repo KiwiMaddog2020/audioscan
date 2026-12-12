@@ -1,0 +1,908 @@
+{
+ "repo": "audioscan",
+ "game": "audioscan",
+ "title": "audioscan",
+ "eyebrow": "Polish dossier",
+ "round": 0,
+ "bars": {
+  "overall": 85,
+  "floor": 7,
+  "w5": 8
+ },
+ "themes": [
+  {
+   "id": "docs",
+   "name": "Documentation and claims",
+   "why": "A reviewer opening the repo cold reads the README and the numbers first.",
+   "categories": [
+    {
+     "id": "readme-first",
+     "name": "README first screen",
+     "craft": 8.0,
+     "fit": 7.5,
+     "weight": 5,
+     "weight_why": "The portfolio links here and the README is the first thing a reviewer reads.",
+     "craft_note": "What and why are clear in the first 19 lines (README.md:1-19), with the real ffmpeg-scrape bug as motivation. No link to the published write-up, crate page or docs.rs, no test command, no license line.",
+     "fit_note": "Explains the tool well but does not put the proof (validation, tests, release) within reach of the first screen.",
+     "evidence": [
+      "README.md:1",
+      "README.md:21"
+     ],
+     "planned": "What, why, how to run, how to test, one verified result and status, all reachable from the top.",
+     "v1": [
+      {
+       "id": "what-why",
+       "text": "First paragraphs say what it is and why it exists",
+       "met": true
+      },
+      {
+       "id": "links",
+       "text": "Top of README links the crate, API docs and write-up",
+       "met": false
+      },
+      {
+       "id": "test-cmd",
+       "text": "README gives the exact test command",
+       "met": false
+      }
+     ],
+     "next": "Add a links line under the intro and a Test section (links, test-cmd).",
+     "cost": "S",
+     "round_target": "R1",
+     "confidence": "high"
+    },
+    {
+     "id": "usage-ref",
+     "name": "Usage and output reference",
+     "craft": 8.5,
+     "fit": 8.5,
+     "weight": 4,
+     "weight_why": "A CLI is only usable if flags, output and exit codes are written down.",
+     "craft_note": "Every flag, batch semantics, stderr breadcrumb format and exit codes 0/1/2 are documented (README.md:38-103); output fields and null rules at README.md:105-141.",
+     "fit_note": "Matches what a catalog integrator needs to call it as a subprocess.",
+     "evidence": [
+      "README.md:38",
+      "README.md:99",
+      "README.md:105"
+     ],
+     "planned": "Every flag and field documented, with no gap between help text, module docs and README.",
+     "v1": [
+      {
+       "id": "flags",
+       "text": "All CLI flags documented",
+       "met": true
+      },
+      {
+       "id": "exit-codes",
+       "text": "Exit codes documented",
+       "met": true
+      },
+      {
+       "id": "no-drift",
+       "text": "Module doc header matches the real usage",
+       "met": false
+      }
+     ],
+     "next": "Refresh the stale usage lines in the main.rs module doc (no-drift).",
+     "cost": "S",
+     "round_target": "R1",
+     "confidence": "high",
+     "own": [
+      {
+       "id": "help-matches",
+       "text": "--help text lists the same flags as README",
+       "how": "code",
+       "result": "pass"
+      }
+     ]
+    },
+    {
+     "id": "validation-docs",
+     "name": "Validation and reproduction",
+     "craft": 7.5,
+     "fit": 7.0,
+     "weight": 5,
+     "weight_why": "The pitch is 'same numbers as ffmpeg'; the reviewer must be able to check that.",
+     "craft_note": "Validation table at README.md:143-153. The reproduce block (README.md:155-161) only builds the first signal; tools/make_signal.py makes only that one. The varied-level row is generated inside tests/golden_loudness.rs:66 and the README does not say so. I reran the ffmpeg side of both rows locally: -6.3 LUFS, -3.0 peak, silence 6 to 12 s; and -9.5 LUFS, LRA 11.0 LU, all matching the table.",
+     "fit_note": "The headline claim is checkable for one row only from the README; the second row needs a reader to find the test.",
+     "evidence": [
+      "README.md:143",
+      "README.md:155",
+      "tools/make_signal.py",
+      "tests/golden_loudness.rs:66"
+     ],
+     "planned": "Each table row names the command or test that reproduces it, and the README says which side was rechecked when.",
+     "v1": [
+      {
+       "id": "row1-repro",
+       "text": "First row reproduces from README commands",
+       "met": true
+      },
+      {
+       "id": "row2-repro",
+       "text": "Second row names its reproduction (the golden test)",
+       "met": false
+      },
+      {
+       "id": "ffmpeg-side",
+       "text": "ffmpeg column rechecked",
+       "met": true
+      }
+     ],
+     "next": "Point the README at the golden test for the varied-signal row (row2-repro).",
+     "cost": "S",
+     "round_target": "R1",
+     "confidence": "high"
+    },
+    {
+     "id": "claims",
+     "name": "Claims match the repo",
+     "craft": 7.0,
+     "fit": 7.0,
+     "weight": 4,
+     "weight_why": "An overclaim found by a reviewer costs more trust than a modest claim.",
+     "craft_note": "README.md:29 says prebuilt macOS and Linux binaries are on each release; the only release, v0.1.0, carries linux-x86_64 and macos-arm64, and the macos-x86_64 leg of .github/workflows/release.yml produced no asset. The published note says the whole table reproduces in three commands (docs/index.md:80), which holds for row 1 only. crates.io shows audioscan 0.1.0 published, so README.md:24 holds. The note's 27 tests across eight files matches tests/.",
+     "fit_note": "Most claims hold; two are wider than the evidence.",
+     "evidence": [
+      "README.md:29",
+      "docs/index.md:80",
+      ".github/workflows/release.yml"
+     ],
+     "planned": "Every factual sentence in README and note matches the repo, release page or a test.",
+     "v1": [
+      {
+       "id": "release-claim",
+       "text": "Release asset claim matches the actual assets",
+       "met": false
+      },
+      {
+       "id": "repro-claim",
+       "text": "Reproduction claim matches what the commands rebuild",
+       "met": false
+      },
+      {
+       "id": "crate-claim",
+       "text": "crates.io install claim is true",
+       "met": true
+      }
+     ],
+     "next": "Fix the README release sentence (release-claim); the note's sentence is the owner's published text, so it goes to open questions (repro-claim).",
+     "cost": "S",
+     "round_target": "R1",
+     "confidence": "high"
+    },
+    {
+     "id": "write-up",
+     "name": "Published note and polish history",
+     "craft": 8.0,
+     "fit": 8.0,
+     "weight": 2,
+     "weight_why": "A supporting story for the portfolio, not the tool itself.",
+     "craft_note": "docs/index.md is a readable long-form note; docs/_config.yml:10-14 keeps the June polish reports off the site. The three June polish docs sit in docs/ with no index tying them to later rounds.",
+     "fit_note": "Gives the reviewer context; the polish trail is hard to follow.",
+     "evidence": [
+      "docs/index.md",
+      "docs/_config.yml:10",
+      "docs/POLISH_2026-06-03_audioscan_R4-R7.md"
+     ],
+     "planned": "A note that matches the repo and an index of every polish round.",
+     "v1": [
+      {
+       "id": "note",
+       "text": "Published note exists and is excluded from polish docs",
+       "met": true
+      },
+      {
+       "id": "index",
+       "text": "One index lists all polish rounds",
+       "met": false
+      }
+     ],
+     "next": "Add an index of polish rounds under .github/polish (index).",
+     "cost": "S",
+     "round_target": "R1",
+     "confidence": "high"
+    }
+   ]
+  },
+  {
+   "id": "core",
+   "name": "Measurement correctness",
+   "why": "The tool exists to produce loudness and silence numbers a catalog can trust.",
+   "categories": [
+    {
+     "id": "loudness",
+     "name": "EBU R128 loudness",
+     "craft": 8.5,
+     "fit": 9.0,
+     "weight": 5,
+     "weight_why": "Loudness is the main number the catalog stores.",
+     "craft_note": "Uses the ebur128 crate with I, LRA and true-peak modes (src/lib.rs:340); integrated and LRA go null together (src/lib.rs:428-441); true peak is the max over channels, null on digital silence (src/lib.rs:505-524). Golden test against ffmpeg with 0.3 LU, 1.5 LU and 0.6 dB bands (tests/golden_loudness.rs:217-240). The 0.6 dB true-peak band is wide.",
+     "fit_note": "Directly serves the core objective and is cross-checked against the reference tool.",
+     "evidence": [
+      "src/lib.rs:340",
+      "src/lib.rs:428",
+      "tests/golden_loudness.rs:217"
+     ],
+     "planned": "Matches ffmpeg within tight, documented tolerances on several signals, including true peak.",
+     "v1": [
+      {
+       "id": "golden",
+       "text": "Integrated and LRA checked against ffmpeg in CI",
+       "met": true
+      },
+      {
+       "id": "null-rules",
+       "text": "Null rules documented and tested",
+       "met": true
+      },
+      {
+       "id": "tp-tight",
+       "text": "True-peak tolerance justified or tightened",
+       "met": false
+      }
+     ],
+     "next": "Add a second golden signal and document the true-peak band (tp-tight).",
+     "cost": "M",
+     "round_target": "R2",
+     "confidence": "high"
+    },
+    {
+     "id": "silence",
+     "name": "Silence detection",
+     "craft": 8.0,
+     "fit": 8.5,
+     "weight": 4,
+     "weight_why": "Silence windows split long sessions into songs.",
+     "craft_note": "Streaming 30 ms RMS window with O(1) state (src/lib.rs:192-272); per-frame power over all channels so anti-phase stereo is not silence (tests/cli_golden.rs:215). No unit tests inside src for the window edge cases (0 #[test] in src/).",
+     "fit_note": "Serves the split use case; boundaries are quantized to about 30 ms, which the README states.",
+     "evidence": [
+      "src/lib.rs:198",
+      "tests/cli_golden.rs:191",
+      "tests/cli_golden.rs:215"
+     ],
+     "planned": "Window logic unit-tested at boundaries, checked against ffmpeg silencedetect.",
+     "v1": [
+      {
+       "id": "anti-phase",
+       "text": "Anti-phase stereo not misread as silence",
+       "met": true
+      },
+      {
+       "id": "vs-ffmpeg",
+       "text": "Silence windows cross-checked with ffmpeg silencedetect in a test",
+       "met": false
+      }
+     ],
+     "next": "Add a silencedetect cross-check to the golden test (vs-ffmpeg).",
+     "cost": "M",
+     "round_target": "R2",
+     "confidence": "high"
+    },
+    {
+     "id": "decode-robust",
+     "name": "Partial decode and error handling",
+     "craft": 8.5,
+     "fit": 8.5,
+     "weight": 4,
+     "weight_why": "A catalog of real recordings has damaged files.",
+     "craft_note": "Corrupt packets are skipped and counted, early end and mid-file layout change flagged, truncation below 99% of declared frames warned (src/lib.rs:376-468); --strict turns these into errors (src/lib.rs:475-480). Covered by tests/contract.rs:238 and tests/cli_golden.rs:273.",
+     "fit_note": "A bad file becomes a partial row, not a crash, which is what the batch import needs.",
+     "evidence": [
+      "src/lib.rs:376",
+      "src/lib.rs:459",
+      "tests/contract.rs:238"
+     ],
+     "planned": "Every failure mode has a named warning and a test with a real damaged file.",
+     "v1": [
+      {
+       "id": "partial",
+       "text": "Partial status with warnings",
+       "met": true
+      },
+      {
+       "id": "strict",
+       "text": "Strict mode errors",
+       "met": true
+      },
+      {
+       "id": "corrupt-fixture",
+       "text": "A test with a real corrupt-packet file",
+       "met": false
+      }
+     ],
+     "next": "Add a corrupt-packet fixture (corrupt-fixture).",
+     "cost": "M",
+     "round_target": "R2",
+     "confidence": "high"
+    },
+    {
+     "id": "formats",
+     "name": "Format coverage",
+     "craft": 7.5,
+     "fit": 7.5,
+     "weight": 3,
+     "weight_why": "Covers what the catalog holds; more formats are a feature line.",
+     "craft_note": "wav, flac, mp3, aac/m4a, ogg/vorbis, adpcm, mkv enabled (Cargo.toml:31, README.md:167-171). Batch collects .aif, .aiff and .opus (src/main.rs:49-51) though those decoders are off, so they become error rows; the README does not say so. Fixtures exist only for flac and mp3 (tests/fixtures/).",
+     "fit_note": "Enough for the catalog; the batch/format mismatch can surprise a user.",
+     "evidence": [
+      "Cargo.toml:31",
+      "src/main.rs:49",
+      "README.md:167"
+     ],
+     "planned": "Every extension batch collects is either decodable or documented as an error row, with a fixture per enabled codec.",
+     "v1": [
+      {
+       "id": "doc-mismatch",
+       "text": "README says what happens to aiff/opus files in batch",
+       "met": false
+      },
+      {
+       "id": "fixtures",
+       "text": "A fixture per enabled codec",
+       "met": false
+      }
+     ],
+     "next": "Document the batch behaviour for disabled formats (doc-mismatch); add aac and ogg fixtures later (fixtures).",
+     "cost": "S",
+     "round_target": "R1",
+     "confidence": "high"
+    }
+   ]
+  },
+  {
+   "id": "iface",
+   "name": "Interfaces and contract",
+   "why": "Callers use it as a CLI, a batch job, a Rust library and a C library.",
+   "categories": [
+    {
+     "id": "cli",
+     "name": "CLI ergonomics",
+     "craft": 8.0,
+     "fit": 8.5,
+     "weight": 4,
+     "weight_why": "The catalog's main path is 'run a binary, read JSON'.",
+     "craft_note": "Small hand-written parser with consistent usage errors and exit codes (src/main.rs:62-125); clean JSON on stdout and timing on stderr (src/main.rs:136-141). The module doc usage at src/main.rs:3-4 is missing --pretty and --timeout. Batch mode treats -V as an unknown flag (src/main.rs:225).",
+     "fit_note": "Fits subprocess use well.",
+     "evidence": [
+      "src/main.rs:62",
+      "src/main.rs:3",
+      "src/main.rs:225"
+     ],
+     "planned": "Consistent flags across modes, help and docs in sync, tested usage errors.",
+     "v1": [
+      {
+       "id": "usage-errors",
+       "text": "Invalid values give exit 2 with usage",
+       "met": true
+      },
+      {
+       "id": "doc-sync",
+       "text": "Module doc usage matches USAGE",
+       "met": false
+      },
+      {
+       "id": "version-both",
+       "text": "--version works in both modes",
+       "met": false
+      }
+     ],
+     "next": "Sync the module doc now (doc-sync); accept -V in batch with a test in round 2 (version-both).",
+     "cost": "S",
+     "round_target": "R1",
+     "confidence": "high"
+    },
+    {
+     "id": "batch",
+     "name": "Batch mode",
+     "craft": 8.5,
+     "fit": 9.0,
+     "weight": 4,
+     "weight_why": "The bulk import path runs through batch.",
+     "craft_note": "rayon fan-out, per-file catch_unwind, results sorted so stdout is byte-identical across --jobs, live progress and slowest report on stderr (src/main.rs:250-345). Tested in tests/batch.rs:142 and tests/batch.rs:203. All rows are held in memory until the end (src/main.rs:281-291).",
+     "fit_note": "Built for the 2000-file import the README describes.",
+     "evidence": [
+      "src/main.rs:250",
+      "tests/batch.rs:203"
+     ],
+     "planned": "Deterministic, isolated, observable, and streams output for very large trees.",
+     "v1": [
+      {
+       "id": "deterministic",
+       "text": "Output identical across job counts",
+       "met": true
+      },
+      {
+       "id": "isolated",
+       "text": "One bad file cannot abort the batch",
+       "met": true
+      },
+      {
+       "id": "streaming",
+       "text": "Rows written as they complete in order",
+       "met": false
+      }
+     ],
+     "next": "Consider ordered streaming output (streaming).",
+     "cost": "M",
+     "round_target": "deferred",
+     "confidence": "high"
+    },
+    {
+     "id": "lib-api",
+     "name": "Rust library API",
+     "craft": 8.5,
+     "fit": 8.0,
+     "weight": 3,
+     "weight_why": "Secondary interface; the catalog uses the binary.",
+     "craft_note": "deny(missing_docs), non_exhaustive ScanError, impl AsRef<Path>, a doctest (src/lib.rs:1-19, src/lib.rs:107-138). SCHEMA_VERSION says new fields are additive (src/lib.rs:38-39), but Analysis is deny_unknown_fields (src/lib.rs:152), so an older reader rejects JSON with a new field.",
+     "fit_note": "Clean for Rust callers; the additive-field promise and the strict deserializer disagree.",
+     "evidence": [
+      "src/lib.rs:19",
+      "src/lib.rs:38",
+      "src/lib.rs:152"
+     ],
+     "planned": "Documented, typed, and its compatibility promise matches its serde attributes.",
+     "v1": [
+      {
+       "id": "docs",
+       "text": "Public items documented",
+       "met": true
+      },
+      {
+       "id": "compat",
+       "text": "Additive-field promise matches deserializer behaviour",
+       "met": false
+      }
+     ],
+     "next": "Owner decision: drop deny_unknown_fields or reword the promise (compat).",
+     "cost": "S",
+     "round_target": "R2",
+     "confidence": "high"
+    },
+    {
+     "id": "capi",
+     "name": "C ABI",
+     "craft": 7.5,
+     "fit": 7.5,
+     "weight": 3,
+     "weight_why": "Planned path into a Swift app.",
+     "craft_note": "Every entry point wrapped in catch_unwind (src/ffi.rs:29-60), SAFETY comments, CI compiles and runs examples/c_api.c. No timeout parameter (src/ffi.rs:79), every failure collapses to NULL with no reason, and the header exports an unprefixed SCHEMA_VERSION macro (include/audioscan.h:24).",
+     "fit_note": "Works for the planned Swift use; errors are opaque to the caller.",
+     "evidence": [
+      "src/ffi.rs:29",
+      "src/ffi.rs:79",
+      "include/audioscan.h:24",
+      "examples/c_api.c"
+     ],
+     "planned": "Prefixed symbols, error reason available, timeout exposed, smoke-tested.",
+     "v1": [
+      {
+       "id": "smoke",
+       "text": "C example built and run in CI",
+       "met": true
+      },
+      {
+       "id": "errors",
+       "text": "Caller can get an error reason",
+       "met": false
+      },
+      {
+       "id": "prefix",
+       "text": "All exported names are prefixed",
+       "met": false
+      }
+     ],
+     "next": "Add an error-out parameter and prefix the macro in a versioned ABI change (errors, prefix).",
+     "cost": "M",
+     "round_target": "R2",
+     "confidence": "high"
+    },
+    {
+     "id": "schema",
+     "name": "JSON contract stability",
+     "craft": 8.5,
+     "fit": 8.5,
+     "weight": 4,
+     "weight_why": "A catalog stores these rows; the contract must not drift.",
+     "craft_note": "schema_version on every row, a full-contract golden test (tests/contract.rs:163), round-trip through the public type (tests/contract.rs:195), batch rows add bytes via flatten (src/main.rs:178-183).",
+     "fit_note": "Exactly what a stored-data consumer needs.",
+     "evidence": [
+      "tests/contract.rs:163",
+      "tests/contract.rs:195",
+      "src/main.rs:178"
+     ],
+     "planned": "Versioned, golden-tested, with a written compatibility rule that the code obeys.",
+     "v1": [
+      {
+       "id": "versioned",
+       "text": "schema_version present",
+       "met": true
+      },
+      {
+       "id": "golden",
+       "text": "Full JSON golden test",
+       "met": true
+      },
+      {
+       "id": "rule",
+       "text": "Written compatibility rule matches code",
+       "met": false
+      }
+     ],
+     "next": "Same decision as lib-api (rule).",
+     "cost": "S",
+     "round_target": "R2",
+     "confidence": "high"
+    }
+   ]
+  },
+  {
+   "id": "tests",
+   "name": "Tests and verification",
+   "why": "Proof that the numbers are right is the point of the tool.",
+   "categories": [
+    {
+     "id": "test-suite",
+     "name": "Test breadth",
+     "craft": 8.5,
+     "fit": 8.5,
+     "weight": 5,
+     "weight_why": "Without tests the 'same numbers' claim is just a claim.",
+     "craft_note": "27 integration tests across 8 files (tests/*.rs): contract, codecs, batch, timeout, robustness, ffi, cli golden, ffmpeg golden. No unit tests inside src/. I could not run them here: the crates are not cached and installs are out of scope, so this rests on CI (last master CI run green on 2026-07-17).",
+     "fit_note": "Covers each behaviour the README promises.",
+     "evidence": [
+      "tests/contract.rs",
+      "tests/batch.rs",
+      "tests/timeout.rs",
+      "tests/robustness.rs"
+     ],
+     "planned": "Integration and unit tests for each behaviour, run green in CI on every push.",
+     "v1": [
+      {
+       "id": "breadth",
+       "text": "Each documented behaviour has a test",
+       "met": true
+      },
+      {
+       "id": "unit",
+       "text": "Window and rounding helpers have unit tests",
+       "met": false
+      }
+     ],
+     "next": "Add unit tests for SilenceTracker edges (unit).",
+     "cost": "M",
+     "round_target": "R2",
+     "confidence": "medium"
+    },
+    {
+     "id": "golden",
+     "name": "Cross-check against ffmpeg",
+     "craft": 8.0,
+     "fit": 8.5,
+     "weight": 4,
+     "weight_why": "The tool claims ffmpeg parity.",
+     "craft_note": "tests/golden_loudness.rs builds a varied signal with ffmpeg and compares I, LRA and true peak. It returns early, and so passes, when ffmpeg is missing (tests/golden_loudness.rs:188-191); CI installs ffmpeg on Linux only (.github/workflows/ci.yml:23-27), so the macOS leg never runs it.",
+     "fit_note": "Checks the main claim, but a skipped test reads as a pass.",
+     "evidence": [
+      "tests/golden_loudness.rs:187",
+      ".github/workflows/ci.yml:23"
+     ],
+     "planned": "Runs on every CI leg, or is marked ignored with a reason, and covers silence too.",
+     "v1": [
+      {
+       "id": "linux-runs",
+       "text": "Runs on the Linux CI leg",
+       "met": true
+      },
+      {
+       "id": "no-silent-pass",
+       "text": "Skip is visible, not a silent pass",
+       "met": false
+      }
+     ],
+     "next": "Mark the test #[ignore] when ffmpeg is absent or require it in CI (no-silent-pass).",
+     "cost": "S",
+     "round_target": "R2",
+     "confidence": "high"
+    },
+    {
+     "id": "local-verify",
+     "name": "Verification on a fresh machine",
+     "craft": 7.0,
+     "fit": 7.0,
+     "weight": 3,
+     "weight_why": "A reviewer may want to run it themselves.",
+     "craft_note": "The README has a build line (README.md:32-36) but no test command, and the golden test needs ffmpeg on PATH, which is not stated. On this machine `cargo test --offline` stops at dependency resolution, so nothing could be run without a crate download.",
+     "fit_note": "A stranger can build it; running the checks takes guesswork.",
+     "evidence": [
+      "README.md:32",
+      "tests/golden_loudness.rs:188"
+     ],
+     "planned": "README lists test commands and prerequisites; one command runs everything.",
+     "v1": [
+      {
+       "id": "test-section",
+       "text": "README Test section with prerequisites",
+       "met": false
+      }
+     ],
+     "next": "Add a Test section (test-section).",
+     "cost": "S",
+     "round_target": "R1",
+     "confidence": "high"
+    }
+   ]
+  },
+  {
+   "id": "ops",
+   "name": "Build, CI and release",
+   "why": "Signals that the work is maintained, not a one-off.",
+   "categories": [
+    {
+     "id": "ci",
+     "name": "CI pipeline",
+     "craft": 9.0,
+     "fit": 8.5,
+     "weight": 4,
+     "weight_why": "CI is the only place the tests ran for this review.",
+     "craft_note": ".github/workflows/ci.yml runs fmt, clippy with -D warnings, debug and release tests, doctests, a C ABI smoke on Linux, on ubuntu and macos, plus an MSRV 1.88 check. Recent master runs were green. Actions are pinned to tags, not commits.",
+     "fit_note": "Strong signal for a hiring reviewer.",
+     "evidence": [
+      ".github/workflows/ci.yml"
+     ],
+     "planned": "Full matrix, pinned actions, dependency audit.",
+     "v1": [
+      {
+       "id": "matrix",
+       "text": "Two OS legs plus MSRV",
+       "met": true
+      },
+      {
+       "id": "audit",
+       "text": "Dependency advisory check",
+       "met": false
+      }
+     ],
+     "next": "Add cargo-deny or cargo-audit later (audit).",
+     "cost": "S",
+     "round_target": "R2",
+     "confidence": "high"
+    },
+    {
+     "id": "release",
+     "name": "Release and distribution",
+     "craft": 6.5,
+     "fit": 7.0,
+     "weight": 3,
+     "weight_why": "Prebuilt binaries widen the audience past Rust users.",
+     "craft_note": "release.yml builds on v* tags only. v0.1.0 has two assets; the macos-x86_64 leg (macos-13 runner) left none. No checksums, no changelog. crates.io has 0.1.0.",
+     "fit_note": "Covers Linux and Apple silicon; Intel Mac users must build.",
+     "evidence": [
+      ".github/workflows/release.yml",
+      "Cargo.toml:3"
+     ],
+     "planned": "Every matrix leg ships an asset with a checksum and release notes.",
+     "v1": [
+      {
+       "id": "all-assets",
+       "text": "Every release matrix leg produced an asset",
+       "met": false
+      },
+      {
+       "id": "checksums",
+       "text": "Checksums published",
+       "met": false
+      },
+      {
+       "id": "claim",
+       "text": "README describes the assets that exist",
+       "met": false
+      }
+     ],
+     "next": "Fix the README claim now (claim); the workflow change is the owner's (all-assets, checksums).",
+     "cost": "M",
+     "round_target": "R2",
+     "confidence": "high"
+    },
+    {
+     "id": "deps",
+     "name": "Dependency hygiene",
+     "craft": 7.5,
+     "fit": 8.0,
+     "weight": 3,
+     "weight_why": "Old audio decoders are an attack and bug surface.",
+     "craft_note": "Cargo.lock committed; symphonia 0.5 with the 0.6 bump listed as open (README.md:186-187); thiserror 1.0 (Cargo.toml:25) while 2.x exists. No dependabot or advisory check.",
+     "fit_note": "Fine for a small tool; the decoder bump matters most.",
+     "evidence": [
+      "Cargo.toml:25",
+      "Cargo.lock",
+      "README.md:186"
+     ],
+     "planned": "Current major versions, automated update PRs, advisory check.",
+     "v1": [
+      {
+       "id": "lock",
+       "text": "Lockfile committed",
+       "met": true
+      },
+      {
+       "id": "current",
+       "text": "Decoder on current major",
+       "met": false
+      }
+     ],
+     "next": "Bump symphonia to 0.6 in its own PR with CI (current).",
+     "cost": "M",
+     "round_target": "R2",
+     "confidence": "high"
+    },
+    {
+     "id": "hygiene",
+     "name": "Repo layout and hygiene",
+     "craft": 8.0,
+     "fit": 8.0,
+     "weight": 2,
+     "weight_why": "A tidy tree reads as care, but is not the product.",
+     "craft_note": ".gitignore covers /target and generated /samples; no stray or generated files in the tree; two license files; polish reports live next to the published note in docs/.",
+     "fit_note": "Clean enough for a reviewer.",
+     "evidence": [
+      ".gitignore",
+      "docs/_config.yml"
+     ],
+     "planned": "Clean tree, generated files ignored, internal reports outside the published folder.",
+     "v1": [
+      {
+       "id": "ignore",
+       "text": "Build output and samples ignored",
+       "met": true
+      },
+      {
+       "id": "reports-out",
+       "text": "Internal reports kept out of the published folder",
+       "met": false
+      }
+     ],
+     "next": "Keep new reports in .github/polish; moving the June ones is the owner's call (reports-out).",
+     "cost": "S",
+     "round_target": "deferred",
+     "confidence": "high"
+    }
+   ]
+  },
+  {
+   "id": "trust",
+   "name": "Safety, privacy and showcase fit",
+   "why": "Public repo on a portfolio: it must be safe to read and worth reading.",
+   "categories": [
+    {
+     "id": "safety",
+     "name": "Unsafe code and panic isolation",
+     "craft": 8.5,
+     "fit": 8.5,
+     "weight": 4,
+     "weight_why": "It decodes untrusted media files in-process.",
+     "craft_note": "unsafe only in src/ffi.rs with SAFETY comments (src/ffi.rs:46, src/ffi.rs:72); catch_unwind per batch file (src/main.rs:260) and at every FFI entry; directory walk does not follow symlinked dirs (src/main.rs:393-396). Single-file mode has no catch_unwind, and there is no fuzzing of decoder input.",
+     "fit_note": "Suits a local tool over the owner's own files.",
+     "evidence": [
+      "src/ffi.rs:46",
+      "src/main.rs:260",
+      "src/main.rs:393"
+     ],
+     "planned": "Minimal audited unsafe, panics contained everywhere, decoder fuzzed.",
+     "v1": [
+      {
+       "id": "unsafe-doc",
+       "text": "Every unsafe block has a SAFETY note",
+       "met": true
+      },
+      {
+       "id": "fuzz",
+       "text": "Decoder input fuzzed",
+       "met": false
+      }
+     ],
+     "next": "Add a cargo-fuzz target later (fuzz).",
+     "cost": "L",
+     "round_target": "deferred",
+     "confidence": "high"
+    },
+    {
+     "id": "privacy",
+     "name": "Privacy and public-repo hygiene",
+     "craft": 8.5,
+     "fit": 8.5,
+     "weight": 4,
+     "weight_why": "Public repo; nothing private should leak.",
+     "craft_note": "No secrets or employer references found by grep. The published note carries the owner's contact email on purpose (docs/index.md:20, marked with an allowlist pragma). A Cargo.toml comment names the private catalog project (Cargo.toml:29-30), which also ships in the crate.",
+     "fit_note": "Nothing harmful; one internal project name is exposed.",
+     "evidence": [
+      "docs/index.md:20",
+      "Cargo.toml:29"
+     ],
+     "planned": "No private names or contact data beyond what the owner chose to publish.",
+     "v1": [
+      {
+       "id": "no-secrets",
+       "text": "No secrets in tree",
+       "met": true
+      },
+      {
+       "id": "no-internal-names",
+       "text": "No internal project names in shipped files",
+       "met": false
+      }
+     ],
+     "next": "Owner decision on the Cargo.toml comment (no-internal-names).",
+     "cost": "S",
+     "round_target": "R2",
+     "confidence": "high"
+    },
+    {
+     "id": "license",
+     "name": "Licensing clarity",
+     "craft": 8.0,
+     "fit": 8.0,
+     "weight": 2,
+     "weight_why": "Needed for reuse; not the point of the project.",
+     "craft_note": "Cargo.toml:7 says MIT OR Apache-2.0 and both LICENSE-APACHE and LICENSE-MIT exist; GitHub's sidebar reports Apache-2.0 only; README has no License section.",
+     "fit_note": "Clear in the manifest; not stated where people read.",
+     "evidence": [
+      "Cargo.toml:7",
+      "LICENSE-APACHE",
+      "LICENSE-MIT"
+     ],
+     "planned": "License stated in README and manifest, files present.",
+     "v1": [
+      {
+       "id": "files",
+       "text": "Both license files present",
+       "met": true
+      },
+      {
+       "id": "readme",
+       "text": "README names the license",
+       "met": false
+      }
+     ],
+     "next": "Add a License line to the README (readme).",
+     "cost": "S",
+     "round_target": "R1",
+     "confidence": "high"
+    },
+    {
+     "id": "showcase",
+     "name": "Showcase fit",
+     "craft": 8.0,
+     "fit": 8.0,
+     "weight": 5,
+     "weight_why": "This repo is on the portfolio's 'more builds' strip.",
+     "craft_note": "Real problem, real bug as motivation (README.md:6-19), verified numbers, CI matrix, C ABI, published crate. The README does not point to the write-up and puts proof behind several screens of flag reference.",
+     "fit_note": "Shows careful systems work; the path to that evidence could be shorter.",
+     "evidence": [
+      "README.md:6",
+      "README.md:143",
+      ".github/workflows/ci.yml"
+     ],
+     "planned": "A reviewer sees the problem, the proof and how to check it within one screen.",
+     "v1": [
+      {
+       "id": "proof-near-top",
+       "text": "Proof links near the top",
+       "met": false
+      },
+      {
+       "id": "honest-status",
+       "text": "Status section is honest and current",
+       "met": true
+      }
+     ],
+     "next": "README links line and test section (proof-near-top).",
+     "cost": "S",
+     "round_target": "R1",
+     "confidence": "high"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,76 @@
+{
+  "snap": "review-2",
+  "area": "trust",
+  "judge": "Polish rater, round 1",
+  "model": "Claude",
+  "src": ".github/polish/POLISH_2026-12-12_audioscan_postround.md",
+  "rows": [
+    {
+      "id": "trust.safety",
+      "quality": 85,
+      "vision": 0,
+      "why": "Polish craft 8.5, fit 8.5, weight 4. unsafe only in src/ffi.rs with SAFETY comments (src/ffi.rs:46, src/ffi.rs:72); catch_unwind per batch file (src/main.rs:262) and at every FFI entry; directory walk does not follow symlinked dirs (src/main.rs:395-398). Single-file mode has no catch_unwind, and there is no fuzzing of decoder input. Suits a local tool over the owner's own files.",
+      "next": "Add a cargo-fuzz target later (fuzz).",
+      "confidence": "high",
+      "evidence": [
+        "src/ffi.rs:46",
+        "src/main.rs:262",
+        "src/main.rs:395"
+      ],
+      "v1": {
+        "unsafe-doc": true,
+        "fuzz": false
+      }
+    },
+    {
+      "id": "trust.privacy",
+      "quality": 85,
+      "vision": 0,
+      "why": "Polish craft 8.5, fit 8.5, weight 4. No secrets or employer references found by grep. The published note carries the owner's contact email on purpose (docs/index.md:20, marked with an allowlist pragma). A Cargo.toml comment names the private catalog project (Cargo.toml:29-30), which also ships in the crate. Nothing harmful; one internal project name is exposed.",
+      "next": "Owner decision on the Cargo.toml comment (no-internal-names).",
+      "confidence": "high",
+      "evidence": [
+        "docs/index.md:20",
+        "Cargo.toml:29"
+      ],
+      "v1": {
+        "no-secrets": true,
+        "no-internal-names": false
+      }
+    },
+    {
+      "id": "trust.license",
+      "quality": 88,
+      "vision": 0,
+      "why": "Polish craft 8.8, fit 8.8, weight 2. Cargo.toml:7 says MIT OR Apache-2.0, both license files exist, and the README now has a License section linking both (README.md:230-233). GitHub's sidebar still detects Apache-2.0 only. Clear in the manifest; not stated where people read.",
+      "next": "Hold.",
+      "confidence": "high",
+      "evidence": [
+        "Cargo.toml:7",
+        "README.md:230",
+        "LICENSE-MIT"
+      ],
+      "v1": {
+        "files": true,
+        "readme": true
+      }
+    },
+    {
+      "id": "trust.showcase",
+      "quality": 85,
+      "vision": 0,
+      "why": "Polish craft 8.5, fit 8.5, weight 5. Real problem and bug as motivation (README.md:12-25), and now a line near the top links the crate, the validation table, CI and the write-up (README.md:6-10). The proof itself (the table) is still below the flag reference. A reviewer can get from the first screen to the evidence in one click.",
+      "next": "Move Validation above Use; add a short 'what this shows' paragraph only if the owner wants one.",
+      "confidence": "high",
+      "evidence": [
+        "README.md:6",
+        "README.md:169",
+        ".github/workflows/ci.yml"
+      ],
+      "v1": {
+        "proof-near-top": true,
+        "honest-status": true
+      }
+    }
+  ]
+}

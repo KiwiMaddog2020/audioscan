@@ -1,0 +1,74 @@
+{
+  "snap": "review-1",
+  "area": "ops",
+  "judge": "Polish rater, round 0",
+  "model": "Claude",
+  "src": ".github/polish/POLISH_2026-12-12_audioscan.md",
+  "rows": [
+    {
+      "id": "ops.ci",
+      "quality": 88,
+      "vision": 0,
+      "why": "Polish craft 9.0, fit 8.5, weight 4. .github/workflows/ci.yml runs fmt, clippy with -D warnings, debug and release tests, doctests, a C ABI smoke on Linux, on ubuntu and macos, plus an MSRV 1.88 check. Recent master runs were green. Actions are pinned to tags, not commits. Strong signal for a hiring reviewer.",
+      "next": "Add cargo-deny or cargo-audit later (audit).",
+      "confidence": "high",
+      "evidence": [
+        ".github/workflows/ci.yml"
+      ],
+      "v1": {
+        "matrix": true,
+        "audit": false
+      }
+    },
+    {
+      "id": "ops.release",
+      "quality": 68,
+      "vision": 0,
+      "why": "Polish craft 6.5, fit 7.0, weight 3. release.yml builds on v* tags only. v0.1.0 has two assets; the macos-x86_64 leg (macos-13 runner) left none. No checksums, no changelog. crates.io has 0.1.0. Covers Linux and Apple silicon; Intel Mac users must build.",
+      "next": "Fix the README claim now (claim); the workflow change is the owner's (all-assets, checksums).",
+      "confidence": "high",
+      "evidence": [
+        ".github/workflows/release.yml",
+        "Cargo.toml:3"
+      ],
+      "v1": {
+        "all-assets": false,
+        "checksums": false,
+        "claim": false
+      }
+    },
+    {
+      "id": "ops.deps",
+      "quality": 78,
+      "vision": 0,
+      "why": "Polish craft 7.5, fit 8.0, weight 3. Cargo.lock committed; symphonia 0.5 with the 0.6 bump listed as open (README.md:186-187); thiserror 1.0 (Cargo.toml:25) while 2.x exists. No dependabot or advisory check. Fine for a small tool; the decoder bump matters most.",
+      "next": "Bump symphonia to 0.6 in its own PR with CI (current).",
+      "confidence": "high",
+      "evidence": [
+        "Cargo.toml:25",
+        "Cargo.lock",
+        "README.md:186"
+      ],
+      "v1": {
+        "lock": true,
+        "current": false
+      }
+    },
+    {
+      "id": "ops.hygiene",
+      "quality": 80,
+      "vision": 0,
+      "why": "Polish craft 8.0, fit 8.0, weight 2. .gitignore covers /target and generated /samples; no stray or generated files in the tree; two license files; polish reports live next to the published note in docs/. Clean enough for a reviewer.",
+      "next": "Keep new reports in .github/polish; moving the June ones is the owner's call (reports-out).",
+      "confidence": "high",
+      "evidence": [
+        ".gitignore",
+        "docs/_config.yml"
+      ],
+      "v1": {
+        "ignore": true,
+        "reports-out": false
+      }
+    }
+  ]
+}
