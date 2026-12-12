@@ -1,7 +1,9 @@
 //! audioscan CLI: a thin wrapper over the `audioscan` library.
 //!
-//!     audioscan [--compact] [--strict] [--threshold <dB>] [--min-gap <s>] <file>
-//!     audioscan batch <dir> [--out <file.jsonl>] [--jobs auto|<N>] [--strict] ...
+//!     audioscan [--compact|--pretty] [--strict] [--threshold <dB>] [--min-gap <s>]
+//!               [--timeout <s>] <file>
+//!     audioscan batch <dir> [--out <file.jsonl>] [--jobs auto|<N>] [--strict]
+//!               [--threshold <dB>] [--min-gap <s>] [--timeout <s>]
 //!
 //! Single-file analysis lives in `audioscan::analyze_path`. `batch` fans that
 //! out across a directory tree with rayon and writes one JSON object per line,
