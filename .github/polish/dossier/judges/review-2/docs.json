@@ -1,0 +1,102 @@
+{
+  "snap": "review-2",
+  "area": "docs",
+  "judge": "Polish rater, round 1",
+  "model": "Claude",
+  "src": ".github/polish/POLISH_2026-12-12_audioscan_postround.md",
+  "rows": [
+    {
+      "id": "docs.readme-first",
+      "quality": 85,
+      "vision": 0,
+      "why": "Polish craft 8.5, fit 8.5, weight 5. What and why in the opening lines, then one line pointing to the crate, the validation table, CI and the write-up (README.md:6-10), and a Test section with the CI commands and the ffmpeg prerequisite (README.md:45-62). The flag reference still sits above the validation table, so the numbers are two screens down. A cold reader now reaches the proof in one click from the top.",
+      "next": "Consider moving Validation above Use so the numbers sit on the first screen.",
+      "confidence": "high",
+      "evidence": [
+        "README.md:6",
+        "README.md:45",
+        "README.md:12"
+      ],
+      "v1": {
+        "what-why": true,
+        "links": true,
+        "test-cmd": true
+      }
+    },
+    {
+      "id": "docs.usage-ref",
+      "quality": 88,
+      "vision": 0,
+      "why": "Polish craft 8.8, fit 8.7, weight 4. Flags, batch semantics, stderr format and exit codes 0/1/2 documented (README.md:64-129), output fields and null rules (README.md:131-167). The main.rs module doc now lists the same flags as USAGE (src/main.rs:3-6). Matches what a catalog integrator needs to call it as a subprocess.",
+      "next": "Hold; add a man-page style --help example only if users ask.",
+      "confidence": "high",
+      "evidence": [
+        "README.md:64",
+        "README.md:125",
+        "src/main.rs:3"
+      ],
+      "v1": {
+        "flags": true,
+        "exit-codes": true,
+        "no-drift": true
+      },
+      "checks": {
+        "help-matches": "pass"
+      }
+    },
+    {
+      "id": "docs.validation-docs",
+      "quality": 85,
+      "vision": 0,
+      "why": "Polish craft 8.5, fit 8.5, weight 5. Validation table (README.md:169-179). Row 1 reproduces from the README commands; row 2 now names tests/golden_loudness.rs and the exact cargo test command (README.md:189-195), and the README records the ffmpeg recheck I ran with ffmpeg 6.1 (-6.3 LUFS; -9.5 LUFS and 11.0 LU) (README.md:197-198). The audioscan column was not rerun here (no crates cached), and tools/make_signal.py still builds only the first signal. The headline claim is now checkable for both rows from the README.",
+      "next": "Add the varied signal to tools/make_signal.py so both rows rebuild without the test harness.",
+      "confidence": "high",
+      "evidence": [
+        "README.md:169",
+        "README.md:189",
+        "README.md:197",
+        "tests/golden_loudness.rs:66",
+        "tools/make_signal.py"
+      ],
+      "v1": {
+        "row1-repro": true,
+        "row2-repro": true,
+        "ffmpeg-side": true
+      }
+    },
+    {
+      "id": "docs.claims",
+      "quality": 75,
+      "vision": 0,
+      "why": "Polish craft 7.5, fit 7.5, weight 4. The README release sentence now names the two assets v0.1.0 actually has, Linux x86_64 and macOS Apple silicon (README.md:35-37). The published note's sentence that the whole table reproduces in three commands (docs/index.md:80) is still wider than the commands; left for the owner because it is published text. crates.io install claim and the 27-test count both hold. The README is accurate; one published sentence still overclaims.",
+      "next": "Owner decision on the note's reproduction sentence (repro-claim).",
+      "confidence": "high",
+      "evidence": [
+        "README.md:35",
+        "docs/index.md:80"
+      ],
+      "v1": {
+        "release-claim": true,
+        "repro-claim": false,
+        "crate-claim": true
+      }
+    },
+    {
+      "id": "docs.write-up",
+      "quality": 85,
+      "vision": 0,
+      "why": "Polish craft 8.5, fit 8.5, weight 2. docs/index.md is the published note; docs/_config.yml:10-14 keeps the June reports off the site; .github/polish/INDEX.md now lists every Polish round with its bar and result. The June reports still live in the Pages folder. Gives the reviewer context; the polish trail is hard to follow.",
+      "next": "Hold; moving the June reports is the owner's call.",
+      "confidence": "high",
+      "evidence": [
+        "docs/index.md",
+        ".github/polish/INDEX.md",
+        "docs/_config.yml:10"
+      ],
+      "v1": {
+        "note": true,
+        "index": true
+      }
+    }
+  ]
+}

@@ -1,0 +1,58 @@
+{
+  "snap": "review-2",
+  "area": "tests",
+  "judge": "Polish rater, round 1",
+  "model": "Claude",
+  "src": ".github/polish/POLISH_2026-12-12_audioscan_postround.md",
+  "rows": [
+    {
+      "id": "tests.test-suite",
+      "quality": 85,
+      "vision": 0,
+      "why": "Polish craft 8.5, fit 8.5, weight 5. 27 integration tests across 8 files (tests/*.rs): contract, codecs, batch, timeout, robustness, ffi, cli golden, ffmpeg golden. No unit tests inside src/. I could not run them here: the crates are not cached and installs are out of scope, so this rests on CI (last master CI run green on 2026-07-17). Covers each behaviour the README promises.",
+      "next": "Add unit tests for SilenceTracker edges (unit).",
+      "confidence": "medium",
+      "evidence": [
+        "tests/contract.rs",
+        "tests/batch.rs",
+        "tests/timeout.rs",
+        "tests/robustness.rs"
+      ],
+      "v1": {
+        "breadth": true,
+        "unit": false
+      }
+    },
+    {
+      "id": "tests.golden",
+      "quality": 83,
+      "vision": 0,
+      "why": "Polish craft 8.0, fit 8.5, weight 4. tests/golden_loudness.rs builds a varied signal with ffmpeg and compares I, LRA and true peak. It returns early, and so passes, when ffmpeg is missing (tests/golden_loudness.rs:188-191); CI installs ffmpeg on Linux only (.github/workflows/ci.yml:23-27), so the macOS leg never runs it. Checks the main claim, but a skipped test reads as a pass.",
+      "next": "Mark the test #[ignore] when ffmpeg is absent or require it in CI (no-silent-pass).",
+      "confidence": "high",
+      "evidence": [
+        "tests/golden_loudness.rs:187",
+        ".github/workflows/ci.yml:23"
+      ],
+      "v1": {
+        "linux-runs": true,
+        "no-silent-pass": false
+      }
+    },
+    {
+      "id": "tests.local-verify",
+      "quality": 80,
+      "vision": 0,
+      "why": "Polish craft 8.0, fit 8.0, weight 3. README Test section lists the CI commands, says the golden test needs ffmpeg on PATH and skips without it, and gives the C smoke commands (README.md:45-62). On this machine `cargo test --offline` still stops at dependency resolution, so I could not run the suite myself. A stranger now knows what to run and what to install.",
+      "next": "Add a one-line script or make target that runs every check.",
+      "confidence": "high",
+      "evidence": [
+        "README.md:45",
+        "README.md:54"
+      ],
+      "v1": {
+        "test-section": true
+      }
+    }
+  ]
+}
